@@ -1,0 +1,73 @@
+@startuml
+
+entity "User" as user {
+    * id: int <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * username: string
+    * password: string
+
+}
+
+entity "Role" as role {
+    * id: int <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * name: string
+}
+
+entity "User_Role" as user_role {
+    * user_id: int <<FK>>
+    * role_id: int <<FK>>
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+}
+
+entity "Organization" as organization {
+    * id: int <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * description: string
+    * title: string
+    image_url: string
+}
+
+entity "Project" as project {
+    * id: int <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+}
+
+entity "Dataset" as dataset {
+    * id: int <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * description: string
+    * title: string
+    * is_active: boolean
+    image_url: string
+}
+
+entity "Resource" as resource {
+    * id: int <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * description: string
+    * title: string
+    * is_active: boolean
+    image_url: string
+}
+
+user ||..|| user_role : has
+role ||..|| user_role : has
+@enduml
