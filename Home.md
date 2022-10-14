@@ -4,7 +4,7 @@ Nesta documentação voce encontrará informações sobre os requisitos funciona
 
 Conteúdo:
 
-- [Modelo Entidade Relacionamento](Banco%20de%20Dados/MER.md)
+- [Modelo Entidade Relacionamento](https://github.com/basedosdados/api/wiki/MER)
 
 Para a criação dos diagramas é utilizado [plantuml](http://plantuml.com/). Abaixo um breve passo a passo para a instalação dos pré-requisitos e aplicação.
 
