@@ -19,7 +19,7 @@ Mac OS X:
     Crie um link simbólico para o java
 
     ```bash
-    sudo ln -sfn /usr/local/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jd
+    sudo ln -sfn $(brew --prefix)/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
     ```
 
     Adicione o java ao PATH
