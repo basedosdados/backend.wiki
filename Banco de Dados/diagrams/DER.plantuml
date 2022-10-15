@@ -263,4 +263,5 @@ entity "Dataset_Table_Column" as dataset_table_column {
     * is_in_staging: boolean
     * is_partition: boolean
 }
+customer ||..o| user: has
 @enduml
