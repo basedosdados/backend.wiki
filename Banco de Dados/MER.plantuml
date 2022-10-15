@@ -1,7 +1,21 @@
 @startuml
 
+entity "Customer" as customer {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * name: string
+    * email: string
+    birth_date: date
+    picture_url: string
+    twitter: string
+    linkedin: string
+}
+
 entity "User" as user {
-    * id: int <<generated>>
+    * id: int <<PK>> <<generated>>
+    * customer_id: int <<FK>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
@@ -10,34 +24,89 @@ entity "User" as user {
 
 }
 
-entity "Role" as role {
-    * id: int <<generated>>
+entity "Group" as group {
+    * id: int <<PK>> <<generated>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
     * name: string
 }
 
-entity "User_Role" as user_role {
+entity "Role" as role {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * name: string
+}
+
+entity "Permission" as permission {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * name: string
+}
+
+entity "UserGroup" as user_group {
+    * id: int <<PK>> <<generated>>
     * user_id: int <<FK>>
-    * role_id: int <<FK>>
+    * group_id: int <<FK>>
+    --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
 }
 
+entity "GroupRole" as group_role {
+    * id: int <<PK>> <<generated>>
+    * group_id: int <<FK>>
+    * role_id: int <<FK>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+}
+
+entity "RolePermission" as role_permission {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * role_id: int
+    * permission_id: int
+}
+
 entity "Organization" as organization {
-    * id: int <<generated>>
+    * id: int <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: string
-    * description: string
-    * title: string
-    image_url: string
+    * slug: string
+    * website: string
+    * spatial_coverage:
+}
+
+entity "Theme" as theme {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * slug: string
+    * logo:
+}
+
+entity "Tag" as tag {
+    * id: int <<PK>> <<generated>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * slug: string
 }
 
 entity "Project" as project {
-    * id: int <<generated>>
+    * id: int <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
@@ -45,29 +114,153 @@ entity "Project" as project {
 }
 
 entity "Dataset" as dataset {
-    * id: int <<generated>>
+    * id: int <<PK>> <<generated>>
+    * organization_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * slug: string
+}
+
+entity "DatasetTag" as dataset_tag {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
+    * tag_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "DatasetTheme" as dataset_theme {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
+    * theme_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "DatasetProject" as dataset_project {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
+    * project_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "Analysis" as analysis {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: string
+    * type: string
+    * url: string
+}
+
+entity "AnalysisTag" as analysis_tag {
+    * id: int <<PK>> <<generated>>
+    * analysis_id: int <<FK>>
+    * tag_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "AnalysisTheme" as analysis_theme {
+    * id: int <<PK>> <<generated>>
+    * analysis_id: int <<FK>>
+    * theme_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "Raw_Data_Source" as raw_data_source {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: string
     * description: string
-    * title: string
-    * is_active: boolean
-    image_url: string
+    * language: string
+    * has_structure_data: boolean
+    * has_api: boolean
+    * is_free: boolean
+    * requires_registration: boolean
+    * availability: string
+    * country_ip_address_required: boolean
+    * license: string
+    * coverage: string
+    * update_frequency: string
+    * observation_level: string
 }
 
-entity "Resource" as resource {
-    * id: int <<generated>>
+entity "Information_Request" as information_request {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
+    * user_id: int <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * origin: string
+    * number: string
+    * url: string
+    * start_date: date
+    * status: string
+    * data_url: string
+    * observation: string
+    * coverage: string
+    * update_frequency: string
+    * observation_level: string
+}
+
+entity "Dataset_Table" as dataset_table {
+    * id: int <<PK>> <<generated>>
+    * dataset_id: int <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: string
     * description: string
-    * title: string
-    * is_active: boolean
-    image_url: string
+    * coverage: string
+    * update_frequency: string
+    * observation_level: string
+    * published_by: string
+    * data_cleaned_by: string
+    * data_cleaned_description: string
+    * data_cleaned_code_url: string
+    * partner_organization: string
+    * raw_data_url: string
+    * auxiliary_files_url: string
+    * architecture_url: string
+    * source_bucket_name: string
+    * project_id_prod: string
+    * project_id_staging: string
+    * partitions: string
+    * uncompressed_file_size: string
+    * compressed_file_size: string
+    * number_of_rows: string
 }
 
-user ||..|| user_role : has
-role ||..|| user_role : has
+entity "Dataset_Table_Column" as dataset_table_column {
+    * id: int <<PK>> <<generated>>
+    * table_id: int <<FK>>
+    --
+    * name: string
+    * bigquery_type: stringπ
+    * description: string
+    * coverage: string
+    * coverage_by_dictionary: string
+    * directory_column: string
+    * measurement_unit: string
+    * has_sensitive_data: boolean
+    * observations: string
+    * is_in_staging: boolean
+    * is_partition: boolean
+}
 @enduml
