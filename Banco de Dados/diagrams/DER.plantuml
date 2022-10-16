@@ -33,6 +33,8 @@ entity "group" as group {
     * updated_at: timestamp <<generated>>
     * name: text
     * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "role" as role {
@@ -85,8 +87,9 @@ entity "organization" as organization {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
     * slug: text
+    * name_en: text
+    * name_pt: text
       website: text
       gcp_organization_id: text
 }
@@ -105,8 +108,9 @@ entity "theme" as theme {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
     * slug: text
+    * name_en: text
+    * name_pt: text
     * logo: text
 }
 
@@ -115,8 +119,9 @@ entity "tag" as tag {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
     * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "gcp_project" as gcp_project {
@@ -134,8 +139,9 @@ entity "dataset" as dataset {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
     * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "dataset_tag" as dataset_tag {
@@ -172,34 +178,34 @@ entity "dataset_raw_data_source" as dataset_raw_data_source {
 enum "availability" as availability {
     * id: UUID <<PK>> <<generated>>
     --
-    * name : text
-      label_en : text
-      label_pt : text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 enum "language" as language {
     * id: UUID <<PK>> <<generated>>
     --
-    * name : text
-      label_en : text
-      label_pt : text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 enum "license" as license {
     * id: UUID <<PK>> <<generated>>
     --
-    * name : text
-      label_en : text
-      label_pt : text
+    * slug: text
+    * name_en: text
+    * name_pt: text
       url : text
 }
 
 enum "time_unit" as time_unit {
     * id: UUID <<PK>> <<generated>>
     --
-    * name: text
-      label_en: text
-      label_pt: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "update_frequency" as update_frequency {
@@ -212,9 +218,9 @@ entity "update_frequency" as update_frequency {
 enum "area" as area {
     * id: UUID <<PK>> <<generated>>
     --
-    * name: text
-      label_en: text
-      label_pt: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "coverage" as coverage {
@@ -267,7 +273,9 @@ entity "raw_data_source" as raw_data_source {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
       description: text
       has_structure_data: boolean
       has_api: boolean
@@ -284,9 +292,9 @@ entity "area_ip_address_required" as area_ip_address_required {
 enum "status" as status {
     * id: UUID <<PK>> <<generated>>
     --
-    * name : text
-      label_en: text
-      label_pt: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 entity "information_request" as information_request {
@@ -326,7 +334,9 @@ entity "table" as table {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
       description: text
       is_directory: boolean
       data_cleaned_description: text
@@ -345,9 +355,9 @@ entity "table" as table {
 enum "entity" as entity {
     * id: UUID <<PK>> <<generated>>
     --
-    * name : text
-      label_en: text
-      label_pt: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
 }
 
 ' TODO (Ricardo) do we need to keep track of area-entity combinations?
@@ -402,7 +412,9 @@ entity "column" as column {
       column_coverage_id: UUID <<FK>>
       directory_primary_key_id: UUID <<FK>>
     --
-    * name: text
+    * slug: text
+    * name_en: text
+    * name_pt: text
     * bigquery_type: text
       description: text
       coverage_by_dictionary: boolean
@@ -433,7 +445,8 @@ entity "key" as key {
 entity "dashboard" as dashboard {
     * id: UUID <<PK>> <<generated>>
     --
-      name: text
+      name_en: text
+      name_pt: text
     * url: text
 }
 
@@ -459,7 +472,8 @@ entity "analysis" as analysis {
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: text
+      name_en: text
+     name_pt: text
     * url: text
 }
 
@@ -524,6 +538,7 @@ permission ||..o{ role_permission : has
 
 gcp_project |o..o{ organization : belongs to
 gcp_project |o..o{ dataset : belongs to
+
 
 resource_edits }o..|| resource_type
 
