@@ -406,6 +406,19 @@ entity "key" as key {
       value: text
 }
 
+entity "dashboard" as dashboard {
+    * id: UUID <<PK>> <<generated>>
+    --
+      name: text
+    * url: text
+}
+
+entity "dashboard_analysis" as dashboard_analysis {
+    * id: UUID <<PK>> <<generated>>
+    * dashboard_id: UUID <<FK>>
+    * analysis_id: UUID <<FK>>
+}
+
 entity "analysis_type" as analysis_type {
     * id: UUID <<PK>> <<generated>>
     --
@@ -417,6 +430,7 @@ entity "analysis_type" as analysis_type {
 entity "analysis" as analysis {
     * id: UUID <<PK>> <<generated>>
     * dataset_id: UUID <<FK>>
+      dashboard_id: UUID <<FK>>
     * analysis_type_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
@@ -469,6 +483,9 @@ dataset_raw_data_source }o..|| dataset
 dataset_information_request }o..|| information_request
 dataset_information_request }o..|| dataset
 
+dashboard_analysis }o..|| dashboard
+dashboard_analysis }o..|| analysis
+
 analysis_table }o..|| table
 analysis_table }o..|| analysis
 analysis_tag }o..|| tag
@@ -481,6 +498,8 @@ update_frequency }o..|| time_unit
 
 country_ip_address_required }o..|| country
 country_ip_address_required }o..|| raw_data_source
+
+coverage }o..o| spatial_coverage_area
 
 raw_data_source_coverage }o..|| coverage
 raw_data_source_coverage }o..|| raw_data_source
@@ -498,6 +517,7 @@ raw_data_source }o..o{ language : is available in
 raw_data_source }o..o{ country : requires IP address from
 raw_data_source }o..o{ data_license : is protected by
 raw_data_source }o..o{ coverage : covers
+raw_data_source }o..o| update_frequency : is updated as
 
 entity |o..|{ observation_level : is represented by
 entity }o..o| country
@@ -507,6 +527,7 @@ entity_column }o..|| entity
 information_request }o..o| user : was started by
 information_request }o..o| status : is currently
 information_request }o..o{ coverage : covers
+information_request }o..o| update_frequency : is updated as
 
 raw_data_source_observation_level }o..|| raw_data_source
 raw_data_source_observation_level }o..|| observation_level
@@ -518,6 +539,7 @@ table_observation_level }o..|| table
 table_observation_level }o..|| observation_level
 
 table }o..o{ coverage : covers
+table }o..o| update_frequency : is updated as
 table }|..o{ pipeline
 table ||..o{ column : contains
 column }o..o{ coverage : covers
