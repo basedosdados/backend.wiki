@@ -5,8 +5,8 @@ skinparam linetype ortho
 entity "customer" as customer {
     * id: UUID <<PK>> <<generated>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * name: text
     * email: text
     birth_date: date
@@ -19,8 +19,8 @@ entity "user" as user {
     * id: UUID <<PK>> <<generated>>
     * customer_id: UUID <<FK>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * username: text
     * password: text
 
@@ -29,8 +29,8 @@ entity "user" as user {
 entity "group" as group {
     * id: UUID <<PK>> <<generated>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * name: text
     * slug: text
 }
@@ -38,16 +38,16 @@ entity "group" as group {
 entity "role" as role {
     * id: UUID <<PK>> <<generated>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * name: text
 }
 
 entity "permission" as permission {
     * id: UUID <<PK>> <<generated>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * name: text
 }
 
@@ -56,8 +56,8 @@ entity "user_group" as user_group {
     * user_id: UUID <<FK>>
     * group_id: UUID <<FK>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
 }
 
 entity "group_role" as group_role {
@@ -65,15 +65,15 @@ entity "group_role" as group_role {
     * group_id: UUID <<FK>>
     * role_id: UUID <<FK>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
 }
 
 entity "role_permission" as role_permission {
     * id: UUID <<PK>> <<generated>>
     --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
     * role_id: UUID
     * permission_id: UUID
 }
@@ -89,6 +89,15 @@ entity "organization" as organization {
     * slug: text
       website: text
       gcp_organization_id: text
+}
+
+entity "organization_user" as organization_user {
+    * id: UUID <<PK>> <<generated>>
+    * organization_id: UUID <<FK>>
+    * user_id: UUID <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
 }
 
 entity "theme" as theme {
@@ -176,7 +185,7 @@ enum "language" as language {
       label_pt : text
 }
 
-enum "data_license" as data_license {
+enum "license" as license {
     * id: UUID <<PK>> <<generated>>
     --
     * name : text
@@ -213,7 +222,6 @@ entity "coverage" as coverage {
       area_id: UUID <<FK>>
     --
     * temporal_coverage: text
-
 }
 
 entity "raw_data_source_coverage" as raw_data_source_coverage {
@@ -500,11 +508,22 @@ entity "resource_edits" as resource_edits {
 
 organization }o..|| area : is based within
 organization ||..o{ dataset : provides
-user }o..o{ organization : belongs to
+organization ||..o{ organization_user : has
+
+user ||..o{ organization_user : belongs to
+user |o..|| customer : is
+user ||..o{ user_group : compose
+
+group ||..o{ user_group : compose
+group ||..o{ group_role : has
+
+role ||..o{ group_role : has
+role ||..o{ role_permission : has
+
+permission ||..o{ role_permission : has
 
 gcp_project |o..o{ organization : belongs to
 gcp_project |o..o{ dataset : belongs to
-
 
 resource_edits }o..|| resource_type
 
@@ -553,15 +572,17 @@ column_coverage }o..|| column
 key_coverage }o..|| coverage
 key_coverage }o..|| key
 
+' TODO (Guilherme) adjust the relationships below (N:N) (raw_data_source)
 raw_data_source }o..o| availability : is available
 raw_data_source }o..o{ language : is available in
 raw_data_source }o..o{ area : requires IP address from
-raw_data_source }o..o{ data_license : is protected by
+raw_data_source }o..o{ license : is protected by
 raw_data_source }o..o{ coverage : covers
 raw_data_source }o..o| update_frequency : is updated every
 
 information_request }o..o| user : was started by
 information_request }o..o| status : is currently
+' TODO (Guilherme) adjust the relationships below (N:N) (information_request)
 information_request }o..o{ coverage : covers
 information_request }o..o| update_frequency : is updated every
 
@@ -579,6 +600,7 @@ information_request_observation_level }o..|| observation_level
 table_observation_level }o..|| table
 table_observation_level }o..|| observation_level
 
+' TODO (Guilherme) adjust the relationships below (N:N) (table; column)
 table }o..o{ coverage : covers
 table }o..o| update_frequency : is updated every
 table }|..o| pipeline
@@ -591,13 +613,5 @@ dictionary_key }o..|| dictionary
 dictionary_key }o..|| key
 
 key }o..o{ coverage : covers
-
-customer ||..o| user : has
-user }|..o{ user_group : compose
-group }|..o{ user_group : compose
-group_role }o..|{ group: compose
-group_role }o..|{ role : compose
-role_permission }o..|{ permission : compose
-role_permission }o..|{ role : compose
 
 @enduml
