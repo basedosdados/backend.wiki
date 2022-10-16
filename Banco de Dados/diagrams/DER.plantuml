@@ -80,13 +80,13 @@ entity "role_permission" as role_permission {
 
 entity "organization" as organization {
     * id: UUID <<PK>> <<generated>>
+    * spatial_coverage_area_id: UUID <<FK>>
       gcp_project_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: text
     * slug: text
-    * spatial_coverage:
       website: text
       gcp_organization_id: text
 }
@@ -163,7 +163,7 @@ entity "dataset_raw_data_source" as dataset_raw_data_source {
 enum "availability" as availability {
     * id: UUID <<PK>> <<generated>>
     --
-      name : text
+    * name : text
       label_en : text
       label_pt : text
 }
@@ -171,7 +171,7 @@ enum "availability" as availability {
 enum "language" as language {
     * id: UUID <<PK>> <<generated>>
     --
-      name : text
+    * name : text
       label_en : text
       label_pt : text
 }
@@ -179,7 +179,7 @@ enum "language" as language {
 enum "data_license" as data_license {
     * id: UUID <<PK>> <<generated>>
     --
-      name : text
+    * name : text
       label_en : text
       label_pt : text
       url : text
@@ -200,7 +200,7 @@ entity "update_frequency" as update_frequency {
     * number: int
 }
 
-enum "spatial_coverage_area" as spatial_coverage_area {
+enum "area" as area {
     * id: UUID <<PK>> <<generated>>
     --
     * name: text
@@ -210,7 +210,7 @@ enum "spatial_coverage_area" as spatial_coverage_area {
 
 entity "coverage" as coverage {
     * id: UUID <<PK>> <<generated>>
-      spatial_coverage_area_id: UUID <<FK>>
+      area_id: UUID <<FK>>
     --
     * temporal_coverage: text
 
@@ -221,21 +221,25 @@ entity "raw_data_source_coverage" as raw_data_source_coverage {
     * raw_data_source_id: <<FK>>
     * coverage_id: <<FK>>
 }
+
 entity "information_request_coverage" as information_request_coverage {
     * id: UUID <<PK>> <<generated>>
     * information_request_id: <<FK>>
     * coverage_id: <<FK>>
 }
+
 entity "table_coverage" as table_coverage {
     * id: UUID <<PK>> <<generated>>
     * table_id: <<FK>>
     * coverage_id: <<FK>>
 }
+
 entity "column_coverage" as column_coverage {
     * id: UUID <<PK>> <<generated>>
     * column_id: <<FK>>
     * coverage_id: <<FK>>
 }
+
 entity "key_coverage" as key_coverage {
     * id: UUID <<PK>> <<generated>>
     * key_id: <<FK>>
@@ -263,9 +267,9 @@ entity "raw_data_source" as raw_data_source {
       requires_registration: boolean
 }
 
-entity "country_ip_address_required" as country_ip_address_required {
+entity "area_ip_address_required" as area_ip_address_required {
     * id: UUID <<PK>> <<generated>>
-    * country_id: UUID <<FK>>
+    * area_id: UUID <<FK>>
     * raw_data_source_id <<FK>>
 }
 
@@ -273,6 +277,8 @@ enum "status" as status {
     * id: UUID <<PK>> <<generated>>
     --
     * name : text
+      label_en: text
+      label_pt: text
 }
 
 entity "information_request" as information_request {
@@ -314,6 +320,7 @@ entity "table" as table {
     * updated_at: timestamp <<generated>>
     * name: text
       description: text
+      is_directory: boolean
       data_cleaned_description: text
       data_cleaned_code_url: text
       raw_data_url: text
@@ -327,41 +334,50 @@ entity "table" as table {
       number_of_rows: int
 }
 
-enum "country" as country {
+enum "entity" as entity {
     * id: UUID <<PK>> <<generated>>
     --
-      iso2: text
-      iso3: text
-      name_en: text
-      name_pt: text
+    * name : text
+      label_en: text
+      label_pt: text
 }
 
-enum "entity" as entity {
-    id: UUID <<PK>> <<generated>>
-    --
-    name : text
+' TODO (Ricardo) do we need to keep track of area-entity combinations?
+' ANSWER: I think no. `spatial_coverage` and `entity` are enough to identify what directory to fetch metadata from
+'entity "area_entity" as area_entity {
+'    * id: UUID <<PK>> <<generated>>
+'    * area_id: UUID <<FK>>
+'    * entity_id: UUID <<FK>>
+'}
+
+entity "entity_column" as entity_column {
+    * id: UUID <<PK>> <<generated>>
+    * entity_id: UUID <<FK>>
+    * column_id: UUID <<FK>>
 }
 
 entity "observation_level" as observation_level {
-    id: UUID <<PK>> <<generated>>
-    --
+    * id: UUID <<PK>> <<generated>>
+    * entity_id: UUID <<FK>>
+      entity_column_id: UUID <<FK>>
+    ' TODO (Ricardo) something else?
 }
 
 entity "table_observation_level" as table_observation_level {
     id: UUID <<PK>> <<generated>>
-    dataset_id: UUID <<FK>>
+    table_id: UUID <<FK>>
     observation_level_id: UUID <<FK>>
 }
 
 entity "raw_data_source_observation_level" as raw_data_source_observation_level {
     id: UUID <<PK>> <<generated>>
-    dataset_id: UUID <<FK>>
+    raw_data_source_id: UUID <<FK>>
     observation_level_id: UUID <<FK>>
 }
 
 entity "information_request_observation_level" as information_request_observation_level {
     id: UUID <<PK>> <<generated>>
-    dataset_id: UUID <<FK>>  <<generated>>
+    information_request_id: UUID <<FK>>  <<generated>>
     observation_level_id: UUID <<FK>> <<generated>
 }
 
@@ -482,6 +498,7 @@ entity "resource_edits" as resource_edits {
 }
 
 
+organization }o..|| area : is based within
 organization ||..o{ dataset : provides
 user }o..o{ organization : belongs to
 
@@ -495,8 +512,6 @@ resource_edits }o..o| user
 resource_edits }o..o| raw_data_source
 resource_edits }o..o| table
 resource_edits }o..o| information_request
-
-
 
 dataset_theme }o..|| theme
 dataset_theme }o..|| dataset
@@ -522,10 +537,10 @@ analysis_type |o..o{ analysis
 
 update_frequency }o..|| time_unit
 
-country_ip_address_required }o..|| country
-country_ip_address_required }o..|| raw_data_source
+area_ip_address_required }o..|| area
+area_ip_address_required }o..|| raw_data_source
 
-coverage }o..o| spatial_coverage_area
+coverage }o..o| area
 
 raw_data_source_coverage }o..|| coverage
 raw_data_source_coverage }o..|| raw_data_source
@@ -540,32 +555,32 @@ key_coverage }o..|| key
 
 raw_data_source }o..o| availability : is available
 raw_data_source }o..o{ language : is available in
-raw_data_source }o..o{ country : requires IP address from
+raw_data_source }o..o{ area : requires IP address from
 raw_data_source }o..o{ data_license : is protected by
 raw_data_source }o..o{ coverage : covers
 raw_data_source }o..o| update_frequency : is updated every
 
-entity |o..|{ observation_level : is represented by
-entity }o..o| country
-entity_column }o..|| column
-entity_column }o..|| entity
-
 information_request }o..o| user : was started by
 information_request }o..o| status : is currently
 information_request }o..o{ coverage : covers
-information_request }o..o| update_frequency : is updated as
+information_request }o..o| update_frequency : is updated every
+
+' TODO (Ricardo) still not clear if I got this right
+'entity }o..|| area : relative to
+entity |o..o{ observation_level : is represented by
+entity_column }o..|| column
+entity_column }o..|| entity
+entity_column }o..o| observation_level
 
 raw_data_source_observation_level }o..|| raw_data_source
 raw_data_source_observation_level }o..|| observation_level
-
 information_request_observation_level }o..|| information_request
 information_request_observation_level }o..|| observation_level
-
 table_observation_level }o..|| table
 table_observation_level }o..|| observation_level
 
 table }o..o{ coverage : covers
-table }o..o| update_frequency : is updated as
+table }o..o| update_frequency : is updated every
 table }|..o| pipeline
 table ||..o{ column : contains
 column }o..o{ coverage : covers
