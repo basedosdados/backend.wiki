@@ -80,13 +80,15 @@ entity "role_permission" as role_permission {
 
 entity "organization" as organization {
     * id: UUID <<PK>> <<generated>>
+      gcp_project_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: text
     * slug: text
-    * website: text
     * spatial_coverage:
+      website: text
+      gcp_organization_id: text
 }
 
 entity "theme" as theme {
@@ -96,7 +98,7 @@ entity "theme" as theme {
     * updated_at: timestamp <<generated>>
     * name: text
     * slug: text
-    * logo:
+    * logo: text
 }
 
 entity "tag" as tag {
@@ -108,7 +110,7 @@ entity "tag" as tag {
     * slug: text
 }
 
-entity "project" as project {
+entity "gcp_project" as gcp_project {
     * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
@@ -119,7 +121,7 @@ entity "project" as project {
 entity "dataset" as dataset {
     * id: UUID <<PK>> <<generated>>
     * organization_id: UUID <<FK>>
-    * project_id: UUID <<FK>>
+      gcp_project_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
@@ -464,15 +466,6 @@ entity "analysis_table" as analysis_table {
     * updated_at: timestamp <<generated>>
 }
 
-
-organization ||..o{ dataset : provides
-user }o..o{ organization : belongs to
-
-' TODO: how to link users/organizations in Base dos Dados to users/organizations in GCP?
-project ||..o{ organization : belongs to
-project ||..o{ dataset : belongs to
-
-
 enum "resource_type" as resource_type {
     * id: UUID <<PK>> <<generated>>
     --
@@ -487,6 +480,14 @@ entity "resource_edits" as resource_edits {
     * resource_id: text
     * done_at: timestamp
 }
+
+
+organization ||..o{ dataset : provides
+user }o..o{ organization : belongs to
+
+gcp_project |o..o{ organization : belongs to
+gcp_project |o..o{ dataset : belongs to
+
 
 resource_edits }o..|| resource_type
 
