@@ -1,267 +1,540 @@
 @startuml
+' hide circle
+skinparam linetype ortho
 
-entity "Customer" as customer {
-    * id: int <<PK>> <<generated>>
+entity "customer" as customer {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * name: string
-    * email: string
+    * name: text
+    * email: text
     birth_date: date
-    picture_url: string
-    twitter: string
-    linkedin: string
+    picture_url: text
+    twitter: text
+    linkedin: text
 }
 
-entity "User" as user {
-    * id: int <<PK>> <<generated>>
-    * customer_id: int <<FK>>
+entity "user" as user {
+    * id: UUID <<PK>> <<generated>>
+    * customer_id: UUID <<FK>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * username: string
-    * password: string
+    * username: text
+    * password: text
 
 }
 
-entity "Group" as group {
-    * id: int <<PK>> <<generated>>
+entity "group" as group {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * name: string
+    * name: text
+    * slug: text
 }
 
-entity "Role" as role {
-    * id: int <<PK>> <<generated>>
+entity "role" as role {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * name: string
+    * name: text
 }
 
-entity "Permission" as permission {
-    * id: int <<PK>> <<generated>>
+entity "permission" as permission {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * name: string
+    * name: text
 }
 
-entity "UserGroup" as user_group {
-    * id: int <<PK>> <<generated>>
-    * user_id: int <<FK>>
-    * group_id: int <<FK>>
-    --
-    * created_at: datetime <<generated>>
-    * updated_at: datetime <<generated>>
-}
-
-entity "GroupRole" as group_role {
-    * id: int <<PK>> <<generated>>
-    * group_id: int <<FK>>
-    * role_id: int <<FK>>
+entity "user_group" as user_group {
+    * id: UUID <<PK>> <<generated>>
+    * user_id: UUID <<FK>>
+    * group_id: UUID <<FK>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
 }
 
-entity "RolePermission" as role_permission {
-    * id: int <<PK>> <<generated>>
+entity "group_role" as group_role {
+    * id: UUID <<PK>> <<generated>>
+    * group_id: UUID <<FK>>
+    * role_id: UUID <<FK>>
     --
     * created_at: datetime <<generated>>
     * updated_at: datetime <<generated>>
-    * role_id: int
-    * permission_id: int
 }
 
-entity "Organization" as organization {
-    * id: int <<PK>> <<generated>>
+entity "role_permission" as role_permission {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * created_at: datetime <<generated>>
+    * updated_at: datetime <<generated>>
+    * role_id: UUID
+    * permission_id: UUID
+}
+
+entity "organization" as organization {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
-    * slug: string
-    * website: string
+    * name: text
+    * slug: text
+    * website: text
     * spatial_coverage:
 }
 
-entity "Theme" as theme {
-    * id: int <<PK>> <<generated>>
+entity "theme" as theme {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
-    * slug: string
+    * name: text
+    * slug: text
     * logo:
 }
 
-entity "Tag" as tag {
-    * id: int <<PK>> <<generated>>
+entity "tag" as tag {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
-    * slug: string
+    * name: text
+    * slug: text
 }
 
-entity "Project" as project {
-    * id: int <<PK>> <<generated>>
+entity "project" as project {
+    * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
+    * name: text
 }
 
-entity "Dataset" as dataset {
-    * id: int <<PK>> <<generated>>
-    * organization_id: int <<FK>>
+entity "dataset" as dataset {
+    * id: UUID <<PK>> <<generated>>
+    * organization_id: UUID <<FK>>
+    * project_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
-    * slug: string
+    * name: text
+    * slug: text
 }
 
-entity "DatasetTag" as dataset_tag {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
-    * tag_id: int <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
-
-entity "DatasetTheme" as dataset_theme {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
-    * theme_id: int <<FK>>
+entity "dataset_tag" as dataset_tag {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+    * tag_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
 }
 
-entity "DatasetProject" as dataset_project {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
-    * project_id: int <<FK>>
+entity "dataset_theme" as dataset_theme {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+    * theme_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
 }
 
-entity "Analysis" as analysis {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
+entity "dataset_information_request" as dataset_information_request {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+    * user_id: UUID <<FK>>
+    --
+}
+
+entity "dataset_raw_data_source" as dataset_raw_data_source {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+    * raw_data_source_id: UUID <<FK>>
+}
+
+entity "availability" as availability {
+    * id: UUID <<PK>> <<generated>>
+    --
+      name : text
+      label_en : text
+      label_pt : text
+}
+
+entity "language" as language {
+    * id: UUID <<PK>> <<generated>>
+    --
+      name : text
+      label_en : text
+      label_pt : text
+}
+
+entity "data_license" as data_license {
+    * id: UUID <<PK>> <<generated>>
+    --
+      name : text
+      label_en : text
+      label_pt : text
+      url : text
+}
+
+entity "time_unit" as time_unit {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * name: text
+      label_en: text
+      label_pt: text
+}
+
+entity "update_frequency" as update_frequency {
+    * id: UUID <<PK>> <<generated>>
+    * time_unit_id: UUID <<FK>>
+    --
+    * number: int
+}
+
+entity "spatial_coverage_area" as spatial_coverage_area {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * name: text
+      label_en: text
+      label_pt: text
+}
+
+entity "coverage" as coverage {
+    * id: UUID <<PK>> <<generated>>
+      spatial_coverage_area_id: UUID <<FK>>
+    --
+    * temporal_coverage: text
+
+}
+
+entity "raw_data_source_coverage" as raw_data_source_coverage {
+    * id: UUID <<PK>> <<generated>>
+    * raw_data_source_id: <<FK>>
+    * coverage_id: <<FK>>
+}
+entity "information_request_coverage" as information_request_coverage {
+    * id: UUID <<PK>> <<generated>>
+    * information_request_id: <<FK>>
+    * coverage_id: <<FK>>
+}
+entity "table_coverage" as table_coverage {
+    * id: UUID <<PK>> <<generated>>
+    * table_id: <<FK>>
+    * coverage_id: <<FK>>
+}
+entity "column_coverage" as column_coverage {
+    * id: UUID <<PK>> <<generated>>
+    * column_id: <<FK>>
+    * coverage_id: <<FK>>
+}
+entity "key_coverage" as key_coverage {
+    * id: UUID <<PK>> <<generated>>
+    * key_id: <<FK>>
+    * coverage_id: <<FK>>
+}
+
+entity "raw_data_source" as raw_data_source {
+    * id: UUID <<PK>> <<generated>>
+    * resource_id: UUID <<FK>>
+    * dataset_id: UUID <<FK>>
+      availability_id: UUID <<FK>>
+      language_id: UUID <<FK>>
+      license_id: UUID <<FK>>
+      raw_data_source_coverage_id: UUID <<FK>>
+      observation_level_id: UUID <<FK>>
+      update_frequency_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * name: string
-    * type: string
-    * url: string
+    * name: text
+      description: text
+      has_structure_data: boolean
+      has_api: boolean
+      is_free: boolean
+      requires_registration: boolean
 }
 
-entity "AnalysisTag" as analysis_tag {
-    * id: int <<PK>> <<generated>>
-    * analysis_id: int <<FK>>
-    * tag_id: int <<FK>>
+entity "country_ip_address_required" as country_ip_address_required {
+    * id: UUID <<PK>> <<generated>>
+    * country_id: UUID <<FK>>
+    * raw_data_source_id <<FK>>
+}
+
+entity "status" as status {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * name : text
+}
+
+entity "information_request" as information_request {
+    * id: UUID <<PK>> <<generated>>
+    * resource_id: UUID <<FK>>
+    * dataset_id: UUID <<FK>>
+      started_by: UUID <<FK>>
+      status_id: UUID <<FK>>
+      information_request_coverage_id: UUID <<FK>>
+      observation_level_id: UUID <<FK>>
+      update_frequency_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
+      origin: text
+      number: text
+      url: text
+      started_at: date
+      data_url: text
+      observations: text
 }
 
-entity "AnalysisTheme" as analysis_theme {
-    * id: int <<PK>> <<generated>>
-    * analysis_id: int <<FK>>
-    * theme_id: int <<FK>>
+entity "pipeline" as pipeline {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * github_url: text
+}
+
+entity "table" as table {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+      partner_organization_id: UUID <<FK>>
+      published_by: UUID <<FK>>
+      data_cleaned_by: UUID <<FK>>
+      table_coverage_id: UUID <<FK>>
+      observation_level_id: UUID <<FK>>
+      update_frequency_id: UUID <<FK>>
+      pipeline_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
+    * name: text
+      description: text
+      data_cleaned_description: text
+      data_cleaned_code_url: text
+      raw_data_url: text
+      auxiliary_files_url: text
+      architecture_url: text
+      source_bucket_name: text
+      project_id_prod: text
+      project_id_staging: text
+      uncompressed_file_size: int
+      compressed_file_size: int
+      number_of_rows: int
 }
 
-entity "Raw_Data_Source" as raw_data_source {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
+entity "country" as country {
+    * id: UUID <<PK>> <<generated>>
     --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-    * name: string
-    * description: string
-    * language: string
-    * has_structure_data: boolean
-    * has_api: boolean
-    * is_free: boolean
-    * requires_registration: boolean
-    * availability: string
-    * country_ip_address_required: boolean
-    * license: string
-    * coverage: string
-    * update_frequency: string
-    * observation_level: string
+      iso2: text
+      iso3: text
+      name_en: text
+      name_pt: text
 }
 
-entity "Information_Request" as information_request {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
-    * user_id: int <<FK>>
+entity "entity" as entity {
+    id: UUID <<PK>> <<generated>>
     --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-    * origin: string
-    * number: string
-    * url: string
-    * start_date: date
-    * status: string
-    * data_url: string
-    * observation: string
-    * coverage: string
-    * update_frequency: string
-    * observation_level: string
+    name : text
 }
 
-entity "Dataset_Table" as dataset_table {
-    * id: int <<PK>> <<generated>>
-    * dataset_id: int <<FK>>
+entity "observation_level" as observation_level {
+    id: UUID <<PK>> <<generated>>
     --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-    * name: string
-    * description: string
-    * coverage: string
-    * update_frequency: string
-    * observation_level: string
-    * published_by: string
-    * data_cleaned_by: string
-    * data_cleaned_description: string
-    * data_cleaned_code_url: string
-    * partner_organization: string
-    * raw_data_url: string
-    * auxiliary_files_url: string
-    * architecture_url: string
-    * source_bucket_name: string
-    * project_id_prod: string
-    * project_id_staging: string
-    * partitions: string
-    * uncompressed_file_size: string
-    * compressed_file_size: string
-    * number_of_rows: string
 }
 
-entity "Dataset_Table_Column" as dataset_table_column {
-    * id: int <<PK>> <<generated>>
-    * table_id: int <<FK>>
+entity "table_observation_level" as table_observation_level {
+    id: UUID <<PK>> <<generated>>
+    dataset_id: UUID <<FK>>
+    observation_level_id: UUID <<FK>>
+}
+
+entity "raw_data_source_observation_level" as raw_data_source_observation_level {
+    id: UUID <<PK>> <<generated>>
+    dataset_id: UUID <<FK>>
+    observation_level_id: UUID <<FK>>
+}
+
+entity "information_request_observation_level" as information_request_observation_level {
+    id: UUID <<PK>> <<generated>>
+    dataset_id: UUID <<FK>>  <<generated>>
+    observation_level_id: UUID <<FK>> <<generated>
+}
+
+entity "directory_primary_key" as directory_primary_key {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: <<FK>>
+    * table_id: <<FK>>
+    * column_id: <<FK>>
+}
+
+entity "column" as column {
+    * id: UUID <<PK>> <<generated>>
+    * table_id: UUID <<FK>>
+      column_coverage_id: UUID <<FK>>
+      directory_primary_key_id: UUID <<FK>>
     --
-    * name: string
-    * bigquery_type: stringπ
-    * description: string
-    * coverage: string
-    * coverage_by_dictionary: string
-    * directory_column: string
-    * measurement_unit: string
-    * has_sensitive_data: boolean
-    * observations: string
+    * name: text
+    * bigquery_type: text
+      description: text
+      coverage_by_dictionary: boolean
+      measurement_unit: text
+      has_sensitive_data: boolean
+      observations: text
     * is_in_staging: boolean
     * is_partition: boolean
 }
-customer ||..o| user: has
+
+entity "dictionary" as dictionary {
+    * id: UUID <<PK>> <<generated>>
+    * column_id: UUID <<FK>>
+    * dictionary_key_id: UUID <<FK>>
+    --
+    * coverage: text
+}
+
+entity "key" as key {
+    * id: UUID <<PK>> <<generated>>
+    * dictionary_key_id: UUID <<FK>>
+      key_coverage_id: UUID <<FK>>
+    --
+    * name: text
+      value: text
+}
+
+entity "analysis_type" as analysis_type {
+    * id: UUID <<PK>> <<generated>>
+    --
+    * name: text
+    * label_en: text
+    * label_pt: text
+}
+
+entity "analysis" as analysis {
+    * id: UUID <<PK>> <<generated>>
+    * dataset_id: UUID <<FK>>
+    * analysis_type_id: UUID <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+    * name: text
+    * url: text
+}
+
+entity "analysis_tag" as analysis_tag {
+    * id: UUID <<PK>> <<generated>>
+    * analysis_id: UUID <<FK>>
+    * tag_id: UUID <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "analysis_theme" as analysis_theme {
+    * id: UUID <<PK>> <<generated>>
+    * analysis_id: UUID <<FK>>
+    * theme_id: UUID <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+entity "analysis_table" as analysis_table {
+    * id: UUID <<PK>> <<generated>>
+    * analysis_id: UUID <<FK>>
+    * table_id: UUID <<FK>>
+    --
+    * created_at: timestamp <<generated>>
+    * updated_at: timestamp <<generated>>
+}
+
+
+organization ||..o{ dataset : provides
+
+' TODO: projeto = Projeto GCP. Um projeto está diretamente relacionado com uma organização?
+project ||..o{ dataset : belongs to
+
+dataset ||..o{ table : contains
+
+dataset_theme }o..|| theme
+dataset_theme }o..|| dataset
+dataset_tag }o..|| tag
+dataset_tag }o..|| dataset
+dataset_raw_data_source }o..|| raw_data_source
+dataset_raw_data_source }o..|| dataset
+dataset_information_request }o..|| information_request
+dataset_information_request }o..|| dataset
+
+analysis_table }o..|| table
+analysis_table }o..|| analysis
+analysis_tag }o..|| tag
+analysis_tag }o..|| analysis
+analysis_theme }o..|| theme
+analysis_theme }o..|| analysis
+analysis_type |o..o{ analysis
+
+update_frequency }o..|| time_unit
+
+country_ip_address_required }o..|| country
+country_ip_address_required }o..|| raw_data_source
+
+raw_data_source_coverage }o..|| coverage
+raw_data_source_coverage }o..|| raw_data_source
+information_request_coverage }o..|| coverage
+information_request_coverage }o..|| information_request
+table_coverage }o..|| coverage
+table_coverage }o..|| table
+column_coverage }o..|| coverage
+column_coverage }o..|| column
+key_coverage }o..|| coverage
+key_coverage }o..|| key
+
+raw_data_source }o..o| availability : is available
+raw_data_source }o..o{ language : is available in
+raw_data_source }o..o{ country : requires IP address from
+raw_data_source }o..o{ data_license : is protected by
+raw_data_source }o..o{ coverage : covers
+
+entity |o..|{ observation_level : is represented by
+entity }o..o| country
+entity_column }o..|| column
+entity_column }o..|| entity
+
+information_request }o..o| user : was started by
+information_request }o..o| status : is currently
+information_request }o..o{ coverage : covers
+
+raw_data_source_observation_level }o..|| raw_data_source
+raw_data_source_observation_level }o..|| observation_level
+
+information_request_observation_level }o..|| information_request
+information_request_observation_level }o..|| observation_level
+
+table_observation_level }o..|| table
+table_observation_level }o..|| observation_level
+
+table }o..o{ coverage : covers
+table }|..o{ pipeline
+table ||..o{ column : contains
+column }o..o{ coverage : covers
+column |o..o| dictionary
+column }o..o| directory_primary_key
+
+dictionary_key }o..|| dictionary
+dictionary_key }o..|| key
+
+key }o..o{ coverage : covers
+
+customer ||..o| user : has
+user }|..o{ user_group : compose
+group }|..o{ user_group : compose
+group_role }o..|{ group: compose
+group_role }o..|{ role : compose
+role_permission }o..|{ permission : compose
+role_permission }o..|{ role : compose
+
 @enduml

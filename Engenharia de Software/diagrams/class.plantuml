@@ -1,0 +1,33 @@
+@startuml
+
+Class Customer {
+    - id : UUID 
+    - created_at : Date
+    - updated_at : Date
+    + name : String
+    + email : String
+    birth_date : Date
+    picture_url: String
+    twitter: String
+    linkedin: String
+    ==
+    .. getters ..
+    + get_customer(id) : Customer
+    + get_customers() : List<Customer>
+    + get_customers_by_name(name) : List<Customer>
+    .. setters ..
+    + set_customer(id, name, email) : Customer
+}
+
+class User {
+    - id: UUID
+    - customer_id: UUID
+    - created_at: Date
+    - updated_at: Date
+    + username: String
+    + password: String
+}
+
+Customer <|-- User
+
+@enduml
