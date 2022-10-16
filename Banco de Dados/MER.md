@@ -4,4 +4,4 @@ Lista de entidades, atributos e relacionamentos, que traz informações sobre ti
 
 ## Diagrama Entidade Relacionamento
 
-![Diagrama Entidade Relacionamento](../out/)
+![Diagrama Entidade Relacionamento](../out/Banco%20de%20Dados/diagrams/DER/DER.jpg)
