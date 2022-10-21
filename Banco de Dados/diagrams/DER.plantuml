@@ -18,12 +18,12 @@ entity "customer" as customer {
 entity "user" as user {
     * id: UUID <<PK>> <<generated>>
     * customer_id: UUID <<FK>>
+    * organization_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * username: text
     * password: text
-
 }
 
 entity "group" as group {
@@ -53,32 +53,32 @@ entity "permission" as permission {
     * name: text
 }
 
-entity "user_group" as user_group {
-    * id: UUID <<PK>> <<generated>>
-    * user_id: UUID <<FK>>
-    * group_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "user_group" as user_group {
+'     * id: UUID <<PK>> <<generated>>
+'     * user_id: UUID <<FK>>
+'     * group_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "group_role" as group_role {
-    * id: UUID <<PK>> <<generated>>
-    * group_id: UUID <<FK>>
-    * role_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "group_role" as group_role {
+'     * id: UUID <<PK>> <<generated>>
+'     * group_id: UUID <<FK>>
+'     * role_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "role_permission" as role_permission {
-    * id: UUID <<PK>> <<generated>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-    * role_id: UUID
-    * permission_id: UUID
-}
+' entity "role_permission" as role_permission {
+'     * id: UUID <<PK>> <<generated>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+'     * role_id: UUID
+'     * permission_id: UUID
+' }
 
 entity "organization" as organization {
     * id: UUID <<PK>> <<generated>>
@@ -92,15 +92,6 @@ entity "organization" as organization {
     * name_pt: text
       website: text
       gcp_organization_id: text
-}
-
-entity "organization_user" as organization_user {
-    * id: UUID <<PK>> <<generated>>
-    * organization_id: UUID <<FK>>
-    * user_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
 }
 
 entity "theme" as theme {
@@ -144,36 +135,36 @@ entity "dataset" as dataset {
     * name_pt: text
 }
 
-entity "dataset_tag" as dataset_tag {
-    * id: UUID <<PK>> <<generated>>
-    * dataset_id: UUID <<FK>>
-    * tag_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "dataset_tag" as dataset_tag {
+'     * id: UUID <<PK>> <<generated>>
+'     * dataset_id: UUID <<FK>>
+'     * tag_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "dataset_theme" as dataset_theme {
-    * id: UUID <<PK>> <<generated>>
-    * dataset_id: UUID <<FK>>
-    * theme_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "dataset_theme" as dataset_theme {
+'     * id: UUID <<PK>> <<generated>>
+'     * dataset_id: UUID <<FK>>
+'     * theme_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "dataset_information_request" as dataset_information_request {
-    * id: UUID <<PK>> <<generated>>
-    * dataset_id: UUID <<FK>>
-    * user_id: UUID <<FK>>
-    --
-}
+' entity "dataset_information_request" as dataset_information_request {
+'     * id: UUID <<PK>> <<generated>>
+'     * dataset_id: UUID <<FK>>
+'     * user_id: UUID <<FK>>
+'     --
+' }
 
-entity "dataset_raw_data_source" as dataset_raw_data_source {
-    * id: UUID <<PK>> <<generated>>
-    * dataset_id: UUID <<FK>>
-    * raw_data_source_id: UUID <<FK>>
-}
+' entity "dataset_raw_data_source" as dataset_raw_data_source {
+'     * id: UUID <<PK>> <<generated>>
+'     * dataset_id: UUID <<FK>>
+'     * raw_data_source_id: UUID <<FK>>
+' }
 
 enum "availability" as availability {
     * id: UUID <<PK>> <<generated>>
@@ -230,35 +221,35 @@ entity "coverage" as coverage {
     * temporal_coverage: text
 }
 
-entity "raw_data_source_coverage" as raw_data_source_coverage {
-    * id: UUID <<PK>> <<generated>>
-    * raw_data_source_id: <<FK>>
-    * coverage_id: <<FK>>
-}
+' entity "raw_data_source_coverage" as raw_data_source_coverage {
+'     * id: UUID <<PK>> <<generated>>
+'     * raw_data_source_id: <<FK>>
+'     * coverage_id: <<FK>>
+' }
 
-entity "information_request_coverage" as information_request_coverage {
-    * id: UUID <<PK>> <<generated>>
-    * information_request_id: <<FK>>
-    * coverage_id: <<FK>>
-}
+' entity "information_request_coverage" as information_request_coverage {
+'     * id: UUID <<PK>> <<generated>>
+'     * information_request_id: <<FK>>
+'     * coverage_id: <<FK>>
+' }
 
-entity "table_coverage" as table_coverage {
-    * id: UUID <<PK>> <<generated>>
-    * table_id: <<FK>>
-    * coverage_id: <<FK>>
-}
+' entity "table_coverage" as table_coverage {
+'     * id: UUID <<PK>> <<generated>>
+'     * table_id: <<FK>>
+'     * coverage_id: <<FK>>
+' }
 
-entity "column_coverage" as column_coverage {
-    * id: UUID <<PK>> <<generated>>
-    * column_id: <<FK>>
-    * coverage_id: <<FK>>
-}
+' entity "column_coverage" as column_coverage {
+'     * id: UUID <<PK>> <<generated>>
+'     * column_id: <<FK>>
+'     * coverage_id: <<FK>>
+' }
 
-entity "key_coverage" as key_coverage {
-    * id: UUID <<PK>> <<generated>>
-    * key_id: <<FK>>
-    * coverage_id: <<FK>>
-}
+' entity "key_coverage" as key_coverage {
+'     * id: UUID <<PK>> <<generated>>
+'     * key_id: <<FK>>
+'     * coverage_id: <<FK>>
+' }
 
 entity "raw_data_source" as raw_data_source {
     * id: UUID <<PK>> <<generated>>
@@ -381,23 +372,23 @@ entity "observation_level" as observation_level {
     ' TODO (Ricardo) something else?
 }
 
-entity "table_observation_level" as table_observation_level {
-    id: UUID <<PK>> <<generated>>
-    table_id: UUID <<FK>>
-    observation_level_id: UUID <<FK>>
-}
+' entity "table_observation_level" as table_observation_level {
+'     id: UUID <<PK>> <<generated>>
+'     table_id: UUID <<FK>>
+'     observation_level_id: UUID <<FK>>
+' }
 
-entity "raw_data_source_observation_level" as raw_data_source_observation_level {
-    id: UUID <<PK>> <<generated>>
-    raw_data_source_id: UUID <<FK>>
-    observation_level_id: UUID <<FK>>
-}
+' entity "raw_data_source_observation_level" as raw_data_source_observation_level {
+'     id: UUID <<PK>> <<generated>>
+'     raw_data_source_id: UUID <<FK>>
+'     observation_level_id: UUID <<FK>>
+' }
 
-entity "information_request_observation_level" as information_request_observation_level {
-    id: UUID <<PK>> <<generated>>
-    information_request_id: UUID <<FK>>  <<generated>>
-    observation_level_id: UUID <<FK>> <<generated>
-}
+' entity "information_request_observation_level" as information_request_observation_level {
+'     id: UUID <<PK>> <<generated>>
+'     information_request_id: UUID <<FK>>  <<generated>>
+'     observation_level_id: UUID <<FK>> <<generated>
+' }
 
 entity "directory_primary_key" as directory_primary_key {
     * id: UUID <<PK>> <<generated>>
@@ -450,11 +441,11 @@ entity "dashboard" as dashboard {
     * url: text
 }
 
-entity "dashboard_analysis" as dashboard_analysis {
-    * id: UUID <<PK>> <<generated>>
-    * dashboard_id: UUID <<FK>>
-    * analysis_id: UUID <<FK>>
-}
+' entity "dashboard_analysis" as dashboard_analysis {
+'     * id: UUID <<PK>> <<generated>>
+'     * dashboard_id: UUID <<FK>>
+'     * analysis_id: UUID <<FK>>
+' }
 
 enum "analysis_type" as analysis_type {
     * id: UUID <<PK>> <<generated>>
@@ -477,32 +468,32 @@ entity "analysis" as analysis {
     * url: text
 }
 
-entity "analysis_tag" as analysis_tag {
-    * id: UUID <<PK>> <<generated>>
-    * analysis_id: UUID <<FK>>
-    * tag_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "analysis_tag" as analysis_tag {
+'     * id: UUID <<PK>> <<generated>>
+'     * analysis_id: UUID <<FK>>
+'     * tag_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "analysis_theme" as analysis_theme {
-    * id: UUID <<PK>> <<generated>>
-    * analysis_id: UUID <<FK>>
-    * theme_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "analysis_theme" as analysis_theme {
+'     * id: UUID <<PK>> <<generated>>
+'     * analysis_id: UUID <<FK>>
+'     * theme_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
-entity "analysis_table" as analysis_table {
-    * id: UUID <<PK>> <<generated>>
-    * analysis_id: UUID <<FK>>
-    * table_id: UUID <<FK>>
-    --
-    * created_at: timestamp <<generated>>
-    * updated_at: timestamp <<generated>>
-}
+' entity "analysis_table" as analysis_table {
+'     * id: UUID <<PK>> <<generated>>
+'     * analysis_id: UUID <<FK>>
+'     * table_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
 
 enum "resource_type" as resource_type {
     * id: UUID <<PK>> <<generated>>
@@ -519,86 +510,122 @@ entity "resource_edits" as resource_edits {
     * done_at: timestamp
 }
 
+' INFO: N:N relationships and their entyties which generate a relational table, have been commented out to clean the diagram.
+'       On the other hand, the relationship between the entities and their cardinality N:N is directly presented
 
 organization }o..|| area : is based within
 organization ||..o{ dataset : provides
-organization ||..o{ organization_user : has
+organization ||..o{ user : has
 
-user ||..o{ organization_user : belongs to
 user |o..|| customer : is
-user ||..o{ user_group : compose
+user }o..o{ group : belongs to
+' user ||..o{ user_group : compose
 
-group ||..o{ user_group : compose
-group ||..o{ group_role : has
+group }o..o{ role : has
+' group ||..o{ user_group : compose
+' group ||..o{ group_role : has
 
-role ||..o{ group_role : has
-role ||..o{ role_permission : has
+role ||..o{ permission : has
+' role ||..o{ group_role : has
+' role ||..o{ role_permission : has
 
-permission ||..o{ role_permission : has
+' permission ||..o{ role_permission : has
 
 gcp_project |o..o{ organization : belongs to
 gcp_project |o..o{ dataset : belongs to
 
-
-resource_edits }o..|| resource_type
-
+resource_edits }o..|| resource_type : is
 resource_edits }o..o| user
 resource_edits }o..o| raw_data_source
 resource_edits }o..o| table
 resource_edits }o..o| information_request
 
-dataset_theme }o..|| theme
-dataset_theme }o..|| dataset
-dataset_tag }o..|| tag
-dataset_tag }o..|| dataset
-dataset_raw_data_source }o..|| raw_data_source
-dataset_raw_data_source }o..|| dataset
-dataset_information_request }o..|| information_request
-dataset_information_request }o..|| dataset
-dataset_table }o..|| table
-dataset_table }o..|| dataset
+dataset }o..o{ theme : has
+' dataset_theme }o..|| theme
+' dataset_theme }o..|| dataset
+dataset }o..o{ tag : has
+' dataset_tag }o..|| tag
+' dataset_tag }o..|| dataset
+dataset }o..o{ raw_data_source : has
+' dataset_raw_data_source }o..|| raw_data_source
+' dataset_raw_data_source }o..|| dataset
+dataset }o..o{ information_request : has
+' dataset_information_request }o..|| information_request
+' dataset_information_request }o..|| dataset
+dataset }o..o{ table : has
+' dataset_table }o..|| table
+' dataset_table }o..|| dataset
 
-dashboard_analysis }o..|| dashboard
-dashboard_analysis }o..|| analysis
+dashboard }o..o{ analysis : has
+' dashboard_analysis }o..|| dashboard
+' dashboard_analysis }o..|| analysis
 
-analysis_table }o..|| table
-analysis_table }o..|| analysis
-analysis_tag }o..|| tag
-analysis_tag }o..|| analysis
-analysis_theme }o..|| theme
-analysis_theme }o..|| analysis
-analysis_type |o..o{ analysis
+analysis }o..o{ table : has
+' analysis_table }o..|| table
+' analysis_table }o..|| analysis
+analysis }o..o{ tag : has
+' analysis_tag }o..|| tag
+' analysis_tag }o..|| analysis
+analysis }o..o{ theme : has
+' analysis_theme }o..|| theme
+' analysis_theme }o..|| analysis
+analysis }o..o| analysis_type : is
 
-update_frequency }o..|| time_unit
+update_frequency }o..|| time_unit : has
 
-area_ip_address_required }o..|| area
-area_ip_address_required }o..|| raw_data_source
+area_ip_address_required }o..|| area : compose
+area_ip_address_required }o..|| raw_data_source : compose
 
-coverage }o..o| area
+coverage }o..o| area : has
+coverage }o..o{ information_request
+' information_request_coverage }o..|| coverage
+' information_request_coverage }o..|| information_request
 
-raw_data_source_coverage }o..|| coverage
-raw_data_source_coverage }o..|| raw_data_source
-information_request_coverage }o..|| coverage
-information_request_coverage }o..|| information_request
-table_coverage }o..|| coverage
-table_coverage }o..|| table
-column_coverage }o..|| coverage
-column_coverage }o..|| column
-key_coverage }o..|| coverage
-key_coverage }o..|| key
+table }o..o{ coverage
+' table_coverage }o..|| coverage
+' table_coverage }o..|| table
 
-' TODO (Guilherme) adjust the relationships below (N:N) (raw_data_source)
+column }o..o{ coverage
+' column_coverage }o..|| coverage
+' column_coverage }o..|| column
+
+key }o..o{ coverage
+' key_coverage }o..|| coverage
+' key_coverage }o..|| key
+
 raw_data_source }o..o| availability : is available
 raw_data_source }o..o{ language : is available in
+' raw_data_source_language }o..|| language
+' raw_data_source_language }o..|| raw_data_source
+
 raw_data_source }o..o{ area : requires IP address from
+' raw_data_source_area }o..|| area
+' raw_data_source_area }o..|| raw_data_source
+
 raw_data_source }o..o{ license : is protected by
+' raw_data_source_license }o..|| license
+' raw_data_source_license }o..|| raw_data_source
+
 raw_data_source }o..o{ coverage : covers
+' raw_data_source_coverage }o..|| coverage
+' raw_data_source_coverage }o..|| raw_data_source
+
 raw_data_source }o..o| update_frequency : is updated every
+
+raw_data_source }o..o{ observation_level : has
+' raw_data_source_observation_level }o..|| raw_data_source
+' raw_data_source_observation_level }o..|| observation_level
 
 information_request }o..o| user : was started by
 information_request }o..o| status : is currently
-' TODO (Guilherme) adjust the relationships below (N:N) (information_request)
 information_request }o..o{ coverage : covers
+' information_request_coverage }o..|| coverage
+' information_request_coverage }o..|| information_request
+
+information_request }o..o{ observation_level : has
+' information_request_observation_level }o..|| information_request
+' information_request_observation_level }o..|| observation_level
+
 information_request }o..o| update_frequency : is updated every
 
 ' TODO (Ricardo) still not clear if I got this right
@@ -608,25 +635,30 @@ entity_column }o..|| column
 entity_column }o..|| entity
 entity_column }o..o| observation_level
 
-raw_data_source_observation_level }o..|| raw_data_source
-raw_data_source_observation_level }o..|| observation_level
-information_request_observation_level }o..|| information_request
-information_request_observation_level }o..|| observation_level
-table_observation_level }o..|| table
-table_observation_level }o..|| observation_level
-
-' TODO (Guilherme) adjust the relationships below (N:N) (table; column)
 table }o..o{ coverage : covers
+' table_coverage }o..|| table
+' table_coverage }o..|| coverage
+
 table }o..o| update_frequency : is updated every
 table }|..o| pipeline
 table ||..o{ column : contains
+table }o..o{ observation_level : has
+' table_observation_level }o..|| table
+' table_observation_level }o..|| observation_level
+
 column }o..o{ coverage : covers
+' column_coverage }o..|| column
+' column_coverage }o..|| coverage
+
 column |o..o| dictionary
 column }o..o| directory_primary_key
 
-dictionary_key }o..|| dictionary
-dictionary_key }o..|| key
+dictionary }o..o{ key : has
+' dictionary_key }o..|| dictionary
+' dictionary_key }o..|| key
 
 key }o..o{ coverage : covers
+' key_coverage }o..|| key
+' key_coverage }o..|| coverage
 
 @enduml
