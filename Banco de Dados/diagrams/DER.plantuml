@@ -2,28 +2,27 @@
 ' hide circle
 skinparam linetype ortho
 
-entity "customer" as customer {
+entity "person" as person {
     * id: UUID <<PK>> <<generated>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
     * name: text
-    * email: text
-    birth_date: date
-    picture_url: text
-    twitter: text
-    linkedin: text
+      birth_date: date
+      picture_url: text
+      twitter: text
+      linkedin: text
 }
 
 entity "user" as user {
     * id: UUID <<PK>> <<generated>>
-    * customer_id: UUID <<FK>>
-    * organization_id: UUID <<FK>>
+    * person_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
     * updated_at: timestamp <<generated>>
-    * username: text
+    * email: text
     * password: text
+      username: text
 }
 
 entity "group" as group {
@@ -94,6 +93,15 @@ entity "organization" as organization {
       gcp_organization_id: text
 }
 
+' entity "user_organization" as user_organization {
+'     * id: UUID <<PK>> <<generated>>
+'     * user_id: UUID <<FK>>
+'     * organization_id: UUID <<FK>>
+'     --
+'     * created_at: timestamp <<generated>>
+'     * updated_at: timestamp <<generated>>
+' }
+
 entity "theme" as theme {
     * id: UUID <<PK>> <<generated>>
     --
@@ -151,19 +159,6 @@ entity "dataset" as dataset {
 '     --
 '     * created_at: timestamp <<generated>>
 '     * updated_at: timestamp <<generated>>
-' }
-
-' entity "dataset_information_request" as dataset_information_request {
-'     * id: UUID <<PK>> <<generated>>
-'     * dataset_id: UUID <<FK>>
-'     * user_id: UUID <<FK>>
-'     --
-' }
-
-' entity "dataset_raw_data_source" as dataset_raw_data_source {
-'     * id: UUID <<PK>> <<generated>>
-'     * dataset_id: UUID <<FK>>
-'     * raw_data_source_id: UUID <<FK>>
 ' }
 
 enum "availability" as availability {
@@ -258,8 +253,6 @@ entity "raw_data_source" as raw_data_source {
       availability_id: UUID <<FK>>
       language_id: UUID <<FK>>
       license_id: UUID <<FK>>
-      raw_data_source_coverage_id: UUID <<FK>>
-      observation_level_id: UUID <<FK>>
       update_frequency_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
@@ -292,10 +285,7 @@ entity "information_request" as information_request {
     * id: UUID <<PK>> <<generated>>
     * resource_id: UUID <<FK>>
     * dataset_id: UUID <<FK>>
-      started_by: UUID <<FK>>
       status_id: UUID <<FK>>
-      information_request_coverage_id: UUID <<FK>>
-      observation_level_id: UUID <<FK>>
       update_frequency_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
@@ -318,8 +308,6 @@ entity "table" as table {
     * id: UUID <<PK>> <<generated>>
     * dataset_id: UUID <<FK>>
       partner_organization_id: UUID <<FK>>
-      table_coverage_id: UUID <<FK>>
-      observation_level_id: UUID <<FK>>
       update_frequency_id: UUID <<FK>>
       pipeline_id: UUID <<FK>>
     --
@@ -400,7 +388,6 @@ entity "directory_primary_key" as directory_primary_key {
 entity "column" as column {
     * id: UUID <<PK>> <<generated>>
     * table_id: UUID <<FK>>
-      column_coverage_id: UUID <<FK>>
       directory_primary_key_id: UUID <<FK>>
     --
     * slug: text
@@ -458,7 +445,6 @@ enum "analysis_type" as analysis_type {
 entity "analysis" as analysis {
     * id: UUID <<PK>> <<generated>>
     * dataset_id: UUID <<FK>>
-      dashboard_id: UUID <<FK>>
     * analysis_type_id: UUID <<FK>>
     --
     * created_at: timestamp <<generated>>
@@ -495,29 +481,37 @@ entity "analysis" as analysis {
 '     * updated_at: timestamp <<generated>>
 ' }
 
-enum "resource_type" as resource_type {
-    * id: UUID <<PK>> <<generated>>
-    --
-    type: text
-}
+' enum "resource_type" as resource_type {
+'     * id: UUID <<PK>> <<generated>>
+'     --
+'     type: text
+' }
 
-entity "resource_edits" as resource_edits {
-    * id: UUID <<PK>> <<generated>>
-    * resource_type_id: UUID <<FK>>
-    * user_id: UUID <<FK>>
-    --
-    * resource_id: text
-    * done_at: timestamp
-}
+' entity "resource_edits" as resource_edits {
+'     * id: UUID <<PK>> <<generated>>
+'     * resource_type_id: UUID <<FK>>
+'     * user_id: UUID <<FK>>
+'       table_id
+'       raw_data_source_id
+'       information_request_id
+'     --
+'     * resource_id: text
+'     * done_at: timestamp
+'       from: text
+'       to: text
+' }
 
 ' INFO: N:N relationships and their entyties which generate a relational table, have been commented out to clean the diagram.
 '       On the other hand, the relationship between the entities and their cardinality N:N is directly presented
 
 organization }o..|| area : is based within
 organization ||..o{ dataset : provides
-organization ||..o{ user : has
 
-user |o..|| customer : is
+organization }o..o{ user : has
+' organization_user }o..|| organization
+' organization_user }o..|| user
+
+user |o..|| person : is
 user }o..o{ group : belongs to
 ' user ||..o{ user_group : compose
 
@@ -534,11 +528,11 @@ role ||..o{ permission : has
 gcp_project |o..o{ organization : belongs to
 gcp_project |o..o{ dataset : belongs to
 
-resource_edits }o..|| resource_type : is
-resource_edits }o..o| user
-resource_edits }o..o| raw_data_source
-resource_edits }o..o| table
-resource_edits }o..o| information_request
+' resource_edits }o..|| resource_type : is
+' resource_edits }o..o| user
+' resource_edits }o..o| raw_data_source
+' resource_edits }o..o| table
+' resource_edits }o..o| information_request
 
 dataset }o..o{ theme : has
 ' dataset_theme }o..|| theme
@@ -546,15 +540,9 @@ dataset }o..o{ theme : has
 dataset }o..o{ tag : has
 ' dataset_tag }o..|| tag
 ' dataset_tag }o..|| dataset
-dataset }o..o{ raw_data_source : has
-' dataset_raw_data_source }o..|| raw_data_source
-' dataset_raw_data_source }o..|| dataset
-dataset }o..o{ information_request : has
-' dataset_information_request }o..|| information_request
-' dataset_information_request }o..|| dataset
-dataset }o..o{ table : has
-' dataset_table }o..|| table
-' dataset_table }o..|| dataset
+dataset ||..o{ raw_data_source : has
+dataset ||..o{ information_request : has
+dataset ||..o{ table : has
 
 dashboard }o..o{ analysis : has
 ' dashboard_analysis }o..|| dashboard
@@ -581,10 +569,6 @@ coverage }o..o{ information_request
 ' information_request_coverage }o..|| coverage
 ' information_request_coverage }o..|| information_request
 
-table }o..o{ coverage
-' table_coverage }o..|| coverage
-' table_coverage }o..|| table
-
 column }o..o{ coverage
 ' column_coverage }o..|| coverage
 ' column_coverage }o..|| column
@@ -602,9 +586,7 @@ raw_data_source }o..o{ area : requires IP address from
 ' raw_data_source_area }o..|| area
 ' raw_data_source_area }o..|| raw_data_source
 
-raw_data_source }o..o{ license : is protected by
-' raw_data_source_license }o..|| license
-' raw_data_source_license }o..|| raw_data_source
+raw_data_source }o..o| license : is protected by
 
 raw_data_source }o..o{ coverage : covers
 ' raw_data_source_coverage }o..|| coverage
@@ -616,7 +598,6 @@ raw_data_source }o..o{ observation_level : has
 ' raw_data_source_observation_level }o..|| raw_data_source
 ' raw_data_source_observation_level }o..|| observation_level
 
-information_request }o..o| user : was started by
 information_request }o..o| status : is currently
 information_request }o..o{ coverage : covers
 ' information_request_coverage }o..|| coverage
