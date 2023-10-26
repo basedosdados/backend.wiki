@@ -1,4 +1,4 @@
-# Modelo Entidade Relacionamento
+# Modelo Entidade Relacionamento (MER)
 
 Lista de entidades, atributos e relacionamentos, que traz informações sobre tipos de dados, restrições, descrições e cardinalidades.
 
