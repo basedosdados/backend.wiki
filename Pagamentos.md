@@ -35,3 +35,13 @@
 ### Remover colaboradores da inscrição
 
 `DELETE /payment/subscription/account/<account_id>`
+
+<!---------------------------------------->
+
+---
+
+<!---------------------------------------->
+
+## Referências
+
+[Stripe: Build a subscription integration](https://stripe.com/docs/billing/subscriptions/build-subscriptions?ui=elements%C2%B4)
