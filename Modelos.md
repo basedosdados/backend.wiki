@@ -8,7 +8,9 @@ Lista de entidades, atributos e relacionamentos, que traz informações sobre ti
 
 ---
 
-Para a criação dos diagramas é utilizado [plantuml](http://plantuml.com/).  
+### Passo a passo do PlantUML
+
+Para a criação dos diagramas é utilizado [PlantUML](http://plantuml.com/).  
 Segue um breve passo a passo para a instalação dos pré-requisitos e aplicação.
 
 Mac OS X:
