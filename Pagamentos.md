@@ -1,5 +1,7 @@
 ## Pagamentos
 
+Documentação dos fluxos de pagamentos
+
 <!---------------------------------------->
 
 ### Inscrição ao criar a conta
