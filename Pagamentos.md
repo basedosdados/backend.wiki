@@ -133,8 +133,8 @@ Documentação dos recursos de pagamento
 ## Requisitos
 
 - [ ] Autenticar
-  - [ ] Inscrever/Cancelar inscrição
-  - [ ] Adicionar/Remover colaborador
+  - [ ] Inscrever/cancelar inscrição
+  - [ ] Adicionar/remover colaborador
 
 <!---------------------------------------->
 
