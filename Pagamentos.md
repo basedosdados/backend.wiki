@@ -107,7 +107,7 @@ Documentação dos recursos de pagamento
 `DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
 ```json
-
+  
 ```
 
 <!---------------------------------------->
@@ -126,6 +126,7 @@ Documentação dos recursos de pagamento
 `DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
 ```json
+  
 ```
 
 <!---------------------------------------->
