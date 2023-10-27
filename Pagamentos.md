@@ -28,36 +28,87 @@ Documentação dos fluxos de pagamentos
 
 1. Criar uma inscrição vinculada a um preço
     1. `POST /payment/subscription/`
+    1. `POST /payment/customer/<account_id>/subscription/`
 
 <!---------------------------------------->
 
 ### Cancelar a inscrição
 
-`DELETE /payment/subscription/<subscription_id>`
+`DELETE /payment/subscription/<subscription_id>`  
+`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
 <!---------------------------------------->
 
 ### Adicionar colaboradores à inscrição
 
-`POST /payment/subscription/<subscription_id>/customer/<account_id>`
+`POST /payment/customer/<account_id>/subscription/<subscription_id>`
 
 <!---------------------------------------->
 
 ### Remover colaboradores da inscrição
 
-`DELETE /payment/subscription/<subscription_id>/customer/<account_id>`
+`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
 <!---------------------------------------->
 
 ## Recursos
 
-...
+Documentação dos recursos de pagamento
+
+`POST /payment/customer/<account_id>`
+
+```json
+{
+}
+```
+
+<!---------------------------------------->
+
+`PUT /payment/customer/<account_id>`
+
+```
+
+```
+
+<!---------------------------------------->
+
+`POST /payment/subscription/`  
+`POST /payment/customer/<account_id>/subscription/`
+
+```
+
+```
+
+<!---------------------------------------->
+
+`DELETE /payment/subscription/<subscription_id>`  
+`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
+
+```
+
+```
+
+<!---------------------------------------->
+
+`POST /payment/customer/<account_id>/subscription/<subscription_id>`
+
+```
+
+```
+
+<!---------------------------------------->
+
+`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
+
+```
+
+```
 
 <!---------------------------------------->
 
 ## Requisitos
 
-- [ ] Precisam de autenticação
+- [ ] Autenticar
   - [ ] Inscrever/Cancelar inscrição
   - [ ] Adicionar/Remover colaborador
 
