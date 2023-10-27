@@ -59,6 +59,15 @@ Documentação dos recursos de pagamento
 
 ```json
 {
+    "account_id": "...",
+    "email": "...",
+    "address": {
+        "line1": "Rua Augusta, 100",
+        "city": "São Paulo",
+        "state": "SP",
+        "country": "BR",
+        "postal_code": "01304-000",
+    }
 }
 ```
 
@@ -66,8 +75,18 @@ Documentação dos recursos de pagamento
 
 `PUT /payment/customer/<account_id>`
 
-```
-
+```json
+{
+    "account_id": "...",
+    "email": "...",
+    "address": {
+        "line1": "Rua Augusta, 100",
+        "city": "São Paulo",
+        "state": "SP",
+        "country": "BR",
+        "postal_code": "01304-000",
+    }
+}
 ```
 
 <!---------------------------------------->
@@ -75,8 +94,11 @@ Documentação dos recursos de pagamento
 `POST /payment/subscription/`  
 `POST /payment/customer/<account_id>/subscription/`
 
-```
-
+```json
+{
+    "account_id": "...",
+    "price_id": "..."
+}
 ```
 
 <!---------------------------------------->
@@ -84,7 +106,7 @@ Documentação dos recursos de pagamento
 `DELETE /payment/subscription/<subscription_id>`  
 `DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
-```
+```json
 
 ```
 
@@ -92,16 +114,18 @@ Documentação dos recursos de pagamento
 
 `POST /payment/customer/<account_id>/subscription/<subscription_id>`
 
-```
-
+```json
+{
+    "account_id": "...",
+    "subscription_id": "..."
+}
 ```
 
 <!---------------------------------------->
 
 `DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
-```
-
+```json
 ```
 
 <!---------------------------------------->
