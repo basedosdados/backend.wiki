@@ -1,4 +1,4 @@
-## Fluxos de Pagamento
+## Fluxos
 
 Documentação dos fluxos de pagamentos
 
@@ -49,9 +49,17 @@ Documentação dos fluxos de pagamentos
 
 <!---------------------------------------->
 
-## Recursos de Pagamento
+## Recursos
 
 ...
+
+<!---------------------------------------->
+
+## Requisitos
+
+- [ ] Precisam de autenticação
+  - [ ] Inscrever/Cancelar inscrição
+  - [ ] Adicionar/Remover colaborador
 
 <!---------------------------------------->
 
