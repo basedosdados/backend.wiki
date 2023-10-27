@@ -70,6 +70,9 @@ Documentação dos recursos de pagamento
     }
 }
 ```
+```json
+  
+```
 
 <!---------------------------------------->
 
@@ -88,6 +91,9 @@ Documentação dos recursos de pagamento
     }
 }
 ```
+```json
+  
+```
 
 <!---------------------------------------->
 
@@ -98,6 +104,12 @@ Documentação dos recursos de pagamento
 {
     "account_id": "...",
     "price_id": "..."
+}
+```
+```json
+{
+    "subscription_id": "...",
+    "client_secret": "..."
 }
 ```
 
@@ -120,11 +132,17 @@ Documentação dos recursos de pagamento
     "subscription_id": "..."
 }
 ```
+```json
+  
+```
 
 <!---------------------------------------->
 
 `DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
+```json
+  
+```
 ```json
   
 ```
