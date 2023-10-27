@@ -17,7 +17,7 @@ Documentação dos fluxos de pagamentos
     1. O cliente no stripe é criado após a conta no backend
     1. O cliente no stripe não é criado após a conta no backend
         1. Enviar mensagem de erro para o responsável
-        1. Criar uma conta via endpoint
+        1. Criar um cliente no stripe via endpoint
             1. `POST /payment/customer/<account_id>`
 1. Atualizar os dados do cliente
     1. `PUT /payment/customer/<account_id>`
