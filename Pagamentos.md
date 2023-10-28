@@ -170,6 +170,7 @@ sequenceDiagram
         Note right of Frontend: POST /payment/customer/<account_id>
         Backend->>Stripe: Criar cliente
         Stripe-->>Backend: Retornar cliente se existir
+        Backend-->>Backend: Salvar cliente se existir
         Backend-->>Frontend: Retornar cliente se existir
     end
 ```
@@ -187,6 +188,7 @@ sequenceDiagram
         Note right of Frontend: POST /payment/customer/<account_id>/subscription/
         Backend->>Stripe: Criar inscrição
         Stripe-->>Backend: Retornar inscrição se existir
+        Backend->>Backend: Salvar inscrição se existir
         Backend-->>Frontend: Retornar inscrição se existir
     end
     Frontend->>Stripe: Confirmar o pagamento
