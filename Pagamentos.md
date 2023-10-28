@@ -27,15 +27,13 @@ Nesse contexto vamos aderir as nomenclaturas:
 
 1. Criar uma inscrição vinculada a um preço
     1. `POST /payment/subscription/`
-    1. `POST /payment/customer/<account_id>/subscription/`
 1. Confirmar a inscrição pela API do Stripe
 
 <!---------------------------------------->
 
 ### Cancelar a inscrição
 
-`DELETE /payment/subscription/<subscription_id>`  
-`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
+`DELETE /payment/subscription/<subscription_id>`
 
 <!---------------------------------------->
 
@@ -92,7 +90,6 @@ Documentação dos recursos de pagamento
 <!---------------------------------------->
 
 `POST /payment/subscription/`  
-`POST /payment/customer/<account_id>/subscription/`
 
 ```json
 {
@@ -110,7 +107,6 @@ Documentação dos recursos de pagamento
 <!---------------------------------------->
 
 `DELETE /payment/subscription/<subscription_id>`  
-`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
 
 ```json
   
