@@ -188,4 +188,6 @@ sequenceDiagram
         Stripe-->>Backend: Retornar inscrição se existir
         Backend-->>Frontend: Retornar inscrição se existir
     end
+    Frontend->>Stripe: Confirmar o pagamento
+    Stripe-->>Frontend: Retornar a confirmação se existir
 ```
