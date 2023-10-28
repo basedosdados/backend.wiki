@@ -28,6 +28,7 @@ Nesse contexto vamos aderir as nomenclaturas:
 1. Criar uma inscrição vinculada a um preço
     1. `POST /payment/subscription/`
     1. `POST /payment/customer/<account_id>/subscription/`
+1. Confirmar a inscrição pela API do Stripe
 
 <!---------------------------------------->
 
@@ -189,5 +190,6 @@ sequenceDiagram
         Backend-->>Frontend: Retornar inscrição se existir
     end
     Frontend->>Stripe: Confirmar o pagamento
+    Note right of Frontend: stripe.confirmPayment
     Stripe-->>Frontend: Retornar a confirmação se existir
 ```
