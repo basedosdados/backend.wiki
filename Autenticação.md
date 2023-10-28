@@ -1,6 +1,9 @@
-- [ ] Autenticação externa
+- [ ] Estudar Recursos
+  - [ ] Django
+  - [ ] GraphJWT
+- [ ] Mapear requisitos da autenticação externa
   - [ ] Frontend
-- [ ] Autenticação interna
+- [ ] Mapear requisitos da autenticação interna
   - [ ] Prefect
   - [ ] Backend
   - [ ] Grafana
