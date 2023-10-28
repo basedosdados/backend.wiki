@@ -1,1 +1,7 @@
-Hello!!
+- [ ] Autenticação externa
+  - [ ] Frontend
+- [ ] Autenticação interna
+  - [ ] Prefect
+  - [ ] Backend
+  - [ ] Grafana
+  - [ ] Metabase
