@@ -1,6 +1,10 @@
 ## Fluxos
 
-Documentação dos fluxos de pagamentos
+Documentação dos fluxos de pagamentos  
+
+Nesse contexto vamos aderir as nomenclaturas:
+- Conta para a conta criada na API
+- Cliente para a conta criada no Stripe
 
 <!---------------------------------------->
 
@@ -148,3 +152,45 @@ Documentação dos recursos de pagamento
 ## Referências
 
 [Stripe: Build a subscription integration](https://stripe.com/docs/billing/subscriptions/build-subscriptions?ui=elements%C2%B4)
+
+<!---------------------------------------->
+
+## Apêndice
+
+### Criar uma conta
+
+```mermaid
+sequenceDiagram
+    participant Frontend
+    participant Backend
+    participant Stripe
+    
+    Frontend->>Backend: Criar conta
+    Note right of Frontend: POST /api/v1/graphql CreateUpdateAccount
+    Backend->>Backend: Criar conta
+    Backend-->>Frontend: Retornar conta
+    loop Cliente não criado
+        Frontend->>Backend: Criar cliente
+        Note right of Frontend: POST /payment/customer/<account_id>
+        Backend->>Stripe: Criar cliente
+        Stripe-->>Backend: Retornar cliente se existir
+        Backend-->>Frontend: Retornar cliente se existir
+    end
+```
+
+### Criar uma inscrição
+
+```mermaid
+sequenceDiagram
+    participant Frontend
+    participant Backend
+    participant Stripe
+
+    loop Inscrição não criada
+        Frontend->>Backend: Criar inscrição
+        Note right of Frontend: POST /payment/customer/<account_id>/subscription/
+        Backend->>Stripe: Criar inscrição
+        Stripe-->>Backend: Retornar inscrição se existir
+        Backend-->>Frontend: Retornar inscrição se existir
+    end
+```
