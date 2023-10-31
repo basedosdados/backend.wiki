@@ -10,7 +10,7 @@ Nesse contexto vamos aderir as nomenclaturas:
 
 ### Listar produtos e preços
 
-`POST /api/v1/graphql allDjstripePrice`
+`GET /payment/price/`
 
 <!---------------------------------------->
 
