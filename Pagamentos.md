@@ -10,134 +10,42 @@ Nesse contexto vamos aderir as nomenclaturas:
 
 ### Listar produtos e preços
 
-`GET /payment/price/`
+`GRAPHQL allStripePrice`
 
 <!---------------------------------------->
 
 ### Criar uma conta
 
 1. Criar a conta
-    1. `POST /api/v1/graphql CreateUpdateAccount`
+    1. `GRAPHQL createUpdateAccount`
 1. Criar o cliente
-    1. `POST /payment/customer/<account_id>`
+    1. `GRAPHQL createStripeCustomer`
 
 <!---------------------------------------->
 
 ### Criar  uma inscrição
 
 1. Criar uma inscrição vinculada a um preço
-    1. `POST /payment/subscription/`
+    1. `GRAPHQL createStripeSubscription`
 1. Confirmar a inscrição pela API do Stripe
 
 <!---------------------------------------->
 
 ### Cancelar a inscrição
 
-`DELETE /payment/subscription/<subscription_id>`
+`GRAPHQL deleteStripeSubscription`
 
 <!---------------------------------------->
 
 ### Adicionar colaboradores à inscrição
 
-`POST /payment/customer/<account_id>/subscription/<subscription_id>`
+`GRAPHQL createStripeSubscriptionCustomer`
 
 <!---------------------------------------->
 
 ### Remover colaboradores da inscrição
 
-`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
-
-<!---------------------------------------->
-
-## Recursos
-
-Documentação dos recursos de pagamento
-
-`POST /payment/customer/<account_id>`
-
-```json
-{
-    "account_id": "...",
-    "email": "...",
-    "address": {
-        "line1": "Rua Augusta, 100",
-        "city": "São Paulo",
-        "state": "SP",
-        "country": "BR",
-        "postal_code": "01304-000",
-    }
-}
-```
-
-<!---------------------------------------->
-
-`PUT /payment/customer/<account_id>`
-
-```json
-{
-    "account_id": "...",
-    "email": "...",
-    "address": {
-        "line1": "Rua Augusta, 100",
-        "city": "São Paulo",
-        "state": "SP",
-        "country": "BR",
-        "postal_code": "01304-000",
-    }
-}
-```
-
-<!---------------------------------------->
-
-`POST /payment/subscription/`  
-
-```json
-{
-    "account_id": "...",
-    "price_id": "..."
-}
-```
-```json
-{
-    "subscription_id": "...",
-    "client_secret": "..."
-}
-```
-
-<!---------------------------------------->
-
-`DELETE /payment/subscription/<subscription_id>`  
-
-```json
-  
-```
-
-<!---------------------------------------->
-
-`POST /payment/customer/<account_id>/subscription/<subscription_id>`
-
-```json
-{
-    "account_id": "...",
-    "subscription_id": "..."
-}
-```
-
-<!---------------------------------------->
-
-`DELETE /payment/customer/<account_id>/subscription/<subscription_id>`
-
-```json
-  
-```
-
-<!---------------------------------------->
-
-## Requisitos
-
-- [ ] Autenticar
-  - [ ] Inscrever/cancelar inscrição
-  - [ ] Adicionar/remover colaborador
+`GRAPHQL deleteStripeSubscriptionCustomer`
 
 <!---------------------------------------->
 
@@ -158,12 +66,12 @@ sequenceDiagram
     participant Stripe
     
     Frontend->>Backend: Criar conta
-    Note right of Frontend: POST /api/v1/graphql CreateUpdateAccount
+    Note right of Frontend: GRAPHQL createUpdateAccount
     Backend->>Backend: Criar conta
     Backend-->>Frontend: Retornar conta
     loop Cliente não criado
         Frontend->>Backend: Criar cliente
-        Note right of Frontend: POST /payment/customer/<account_id>
+        Note right of Frontend: GRAPHQL createStripeCustomer
         Backend->>Stripe: Criar cliente
         Stripe-->>Backend: Retornar cliente se existir
         Backend-->>Backend: Salvar cliente se existir
@@ -181,7 +89,7 @@ sequenceDiagram
 
     loop Inscrição não criada
         Frontend->>Backend: Criar inscrição
-        Note right of Frontend: POST /payment/customer/<account_id>/subscription/
+        Note right of Frontend: GRAPHQL createStripeSubscription
         Backend->>Stripe: Criar inscrição
         Stripe-->>Backend: Retornar inscrição se existir
         Backend->>Backend: Salvar inscrição se existir
