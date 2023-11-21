@@ -1,4 +1,4 @@
-## 
+## Configurações
 
 #### Adicionar Loki como Data Source
 
