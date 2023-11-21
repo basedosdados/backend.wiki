@@ -4,3 +4,4 @@
 - Modulos
   - [Pagamento](https://github.com/basedosdados/backend/wiki/Pagamentos)
   - [Autenticação](https://github.com/basedosdados/backend/wiki/Autentica%C3%A7%C3%A3o)
+  - [Observabilidade](https://github.com/basedosdados/backend/wiki/Observabilidade)
