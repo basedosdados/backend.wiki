@@ -1,6 +1,10 @@
-## Configurações
+## Grafana
 
-#### Adicionar Loki como Data Source
+<!---------------------------------------->
+
+<details>
+<summary><b>Adicionar loki como data source</b></summary>
+<br>
 
 1. Selecione data source em configurações
 
@@ -11,10 +15,22 @@
 ![image](https://github.com/basedosdados/backend/assets/4673693/a8f921c7-04d2-46e6-8ad3-a4f5558cd617)
 
 ![image](https://github.com/basedosdados/backend/assets/4673693/f645e343-44b6-4164-8b6b-4df8670c6988)
+</details>
+
+<!---------------------------------------->
 
 <details>
 <summary><b>Adicionar dashboard de backend</b></summary>
 <br>
+
+1. Crie um dashboard vazio
+2. Acesse json model nas configurações
+
+![image](https://github.com/basedosdados/backend/assets/4673693/f052dee0-1ee8-4b88-80c7-1134b768bcef)
+
+![image](https://github.com/basedosdados/backend/assets/4673693/7342c231-1fc6-49f7-80c5-0b006e33cbc8)
+
+3. Copie e cole o modelo abaixo com as modificações necessárias
 
 ```json
 {
@@ -301,12 +317,22 @@
   "weekStart": ""
 }
 ```
-
 </details>
+
+<!---------------------------------------->
 
 <details>
 <summary><b>Adicionar dashboard do metabase</b></summary>
 <br>
+
+1. Crie um dashboard vazio
+2. Acesse json model nas configurações
+
+![image](https://github.com/basedosdados/backend/assets/4673693/f052dee0-1ee8-4b88-80c7-1134b768bcef)
+
+![image](https://github.com/basedosdados/backend/assets/4673693/7342c231-1fc6-49f7-80c5-0b006e33cbc8)
+
+3. Copie e cole o modelo abaixo com as modificações necessárias
 
 ```json
 {
