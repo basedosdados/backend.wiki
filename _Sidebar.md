@@ -1,4 +1,4 @@
-- [Home](https://github.com/basedosdados/backend/wiki)
+- [Início](https://github.com/basedosdados/backend/wiki)
 - [Boas Práticas](https://github.com/basedosdados/backend/wiki/Boas-Pr%C3%A1ticas)
 - Modulos
   - [Pagamento](https://github.com/basedosdados/backend/wiki/Pagamentos)
