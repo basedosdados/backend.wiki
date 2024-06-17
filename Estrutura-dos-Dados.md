@@ -1,5 +1,3 @@
-# Estrutura dos dados
-
 Este documento contém uma série de modelos de dados e diagramas de banco de dados para diferentes aplicações desse projeto. Cada modelo de dados é descrito com seus campos, relacionamentos e lógica de negócio associada. Os diagramas de banco de dados são gerados usando a ferramenta Mermaid, que permite a visualização de modelos de dados de forma clara e concisa.
 
 ## Indíce de Modelos
