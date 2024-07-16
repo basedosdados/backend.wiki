@@ -1,6 +1,7 @@
 - [Início](https://github.com/basedosdados/backend/wiki)
 - [Estrutura de Dados](https://github.com/basedosdados/backend/wiki/Estrutura-dos-Dados)
 - [GraphQL](https://github.com/basedosdados/backend/wiki/GraphQL)
+- [Permisisonamento](https://github.com/basedosdados/backend/wiki/Permissionamento)
 - [Boas Práticas](https://github.com/basedosdados/backend/wiki/Boas-Pr%C3%A1ticas)
 - Modulos  
   - [Pagamento](https://github.com/basedosdados/backend/wiki/Pagamentos)
