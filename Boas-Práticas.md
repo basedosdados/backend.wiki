@@ -9,15 +9,17 @@ Considera-se uma boa prática pois usa-se a branch de Dev para testar novas func
 1. Dentro do seu repositório local entre na branch main: `git checkout main`
 2. Atualize a branch main local com a origem: `git pull origin main`
 3. Após estar atualizado, crie uma nova branch: `git checkout -b [tipo da branch]/nome-da-branch`  
-_O **tipo** da branch pode ser: **Feat**, **Fix**, **Chore**, **Doc** ou **Test**_  
-_O **nome da sua branch** deve seguir lowerCase e com - para separação de palavras._  
+> _O **tipo** da branch pode ser: **Feat**, **Fix**, **Chore**, **Doc** ou **Test**_  
+> _O **nome da sua branch** deve seguir lower_case e com - para separação de palavras._  
 4. Faça as alterações de código necessárias, adicione as alterações na sua branch com `git add` e depois utilize [padrões de commit](https://medium.com/linkapi-solutions/conventional-commits-pattern-3778d1a1e657#:~:text=Subject%3A%20Imperativo%20ao%20inv%C3%A9s%20de%20pret%C3%A9rito%20(modo%20passado)) na mensagem do `git commit -m "mensagem-de-commit"`
 5. Realize o _Push_ para sua branch no github: `git push -u origin [tipo da branch]/nome-da-branch`  
 
 #### Seguindo com sua branch no GitHub:
 1. Abra o PR da sua branch apontando para o ambiente de Dev e então realize as validações e testes necessários.
 2. Abra um novo PR  da sua branch apontando para Staging e então realize as validações e testes novamente (Agora estará sendo testado já simulando o ambiente de Produção, visto que Staging é uma réplica da Main)
-3. Abra um novo PR da sua branch apontando para Main. Aqui será necessário Code Review e também passar na pipeline de validações do PR (Python Lint, Pull Request Lint e etc.) e então poderá ser mergado para Main (Prod).  
+3. Abra um novo PR da sua branch apontando para Main. Aqui será necessário Code Review e também passar na pipeline de validações do PR (Python Lint, Pull Request Lint e etc.) e então poderá ser mergado para Main (Prod).
+
+> **NÃO UTILIZE O UPDATE BRANCH dentro do seu PR nos ambientes de _staging_ e _dev_!!** Isso irá puxar todas as alterações do ambiente para seu PR e sujar sua branch, o que não é o correto. Caso você esteja comparando sua branch com a **main** pode utilizar o UPDATE BRANCH, assim teremos a certeza de que se houver conflito de código, será resolvido antes do merge com a main. Lembrando sempre de testar novamente caso o conflito de código ocorra (testar em staging novamente)!
 
 ### [Integração Continua](https://martinfowler.com/articles/continuousIntegration.html)
 
