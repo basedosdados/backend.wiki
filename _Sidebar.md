@@ -4,7 +4,6 @@
 - [Stripe](https://github.com/basedosdados/backend/wiki/Stripe)
 - [Permisisonamento](https://github.com/basedosdados/backend/wiki/Permissionamento)
 - [Boas Práticas](https://github.com/basedosdados/backend/wiki/Boas-Pr%C3%A1ticas)
-- [Deploy](https://github.com/basedosdados/backend/wiki/Fluxo-de-deploy)
 - Modulos  
   - [Pagamento](https://github.com/basedosdados/backend/wiki/Pagamentos)
   - [Autenticação](https://github.com/basedosdados/backend/wiki/Autentica%C3%A7%C3%A3o)
