@@ -14,3 +14,8 @@
 ### Stripe
 * Acesso de desenvolvedor
 
+### [Pipedream](https://pipedream.com/@basedosdados/projects/proj_mJsDP2/tree)
+* user
+
+### Fivetran
+* developer
