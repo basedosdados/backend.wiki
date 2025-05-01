@@ -6,7 +6,7 @@
 ### Metabase
 * Administrador: alterar configurações de conexão com bancos, configurar disparo de e-mails, avaliar logs
 
-### Github (Papel Back + Front)
+### Github (Equipe Plataforma)
 * backend: admin 
 * frontend: admin 
 * iac: admin 
