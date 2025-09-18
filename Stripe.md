@@ -1,5 +1,3 @@
-# Stripe
-
 ## Configuração do Stripe no Django
 
 Documentação de referência: [dj-stripe API Keys](https://dj-stripe.dev/2.8/api_keys/)
