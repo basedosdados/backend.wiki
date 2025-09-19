@@ -87,9 +87,9 @@ A interação do frontend com o Stripe é feita através de mutações e queries
 
 #### Gerenciamento de Membros da Assinatura
 
-- **`createStripeCustomerSubscription`**: Adiciona um usuário existente na plataforma a uma assinatura "Pro" existente. O usuário adicionado passa a ter os benefícios do plano.
-- **`updateStripeCustomerSubscription`**: Remove um usuário de uma assinatura. O nome `update` é um pouco enganoso; a ação real é de remoção.
-- **`deleteStripeCustomerAllMembers`**: Remove **todos** os membros de uma assinatura, exceto o administrador.
+- **`addStripeSubscriptionMember`**: Adiciona um usuário existente na plataforma a uma assinatura "Pro" existente. O usuário adicionado passa a ter os benefícios do plano.
+- **`removeStripeSubscriptionMember`**: Remove um usuário de uma assinatura. O nome `update` é um pouco enganoso; a ação real é de remoção.
+- **`removeAllStripeSubscriptionMembers`**: Remove **todos** os membros de uma assinatura, exceto o administrador.
 
 #### Outras Mutações
 
