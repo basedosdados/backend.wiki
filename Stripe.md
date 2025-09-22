@@ -1,6 +1,6 @@
 ## Configuração do Stripe no Django
 
-Documentação de referência: [dj-stripe API Keys](https://dj-stripe.dev/2.8/api_keys/) [Stripe: Build a subscription integration](https://stripe.com/docs/billing/subscriptions/build-subscriptions?ui=elements%C2%B4)
+Documentação de referência: [dj-stripe API Keys](https://dj-stripe.dev/2.8/api_keys/) / [Stripe: Build a subscription integration](https://stripe.com/docs/billing/subscriptions/build-subscriptions?ui=elements%C2%B4)
 
 ### Configuração das chaves API:
 1. Acesse a área de API Keys no Stripe
