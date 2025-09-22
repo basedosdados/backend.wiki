@@ -92,7 +92,19 @@ A interação do frontend com o Stripe é feita através de mutações e queries
 - **`removeAllStripeSubscriptionMembers`**: Remove **todos** os membros de uma assinatura, exceto o administrador.
 
 #### Outras Mutações
-
+- **`validateStripeCoupon`**: Verifica se um cupom de desconto é válido para um plano específico.
+  - **Lógica de Funcionamento:**
+    1.  O Stripe diferencia `Coupon` (a regra de desconto, ex: "10% OFF") do `Promotion Code` (o código que o cliente usa, ex: "PROMO10").
+    2.  A mutação recebe o `Promotion Code` e busca por ele no Stripe.
+    3.  Se o `Promotion Code` for encontrado e estiver ativo, o sistema busca o `Coupon` associado a ele.
+    4.  Verifica se o `Coupon` também é válido (não expirou).
+    5.  Busca o preço do plano (`price_id`) no banco de dados local para calcular o valor do desconto (se for percentual).
+    6.  Calcula o valor final do desconto (seja ele fixo ou percentual).
+    7.  Retorna um objeto indicando se o cupom é `is_valid`, o valor do desconto (`discount_amount`) e sua duração (`duration` e `duration_in_months`).
+    
+  - **Aplicação do Cupom:**
+    - Se a validação for bem-sucedida, o `Promotion Code` (o código original do cupom) pode ser passado para a mutação `createStripeSubscription` no campo `coupon`. O Stripe se encarrega de aplicar o desconto na assinatura.
+    
 - **`validateStripeCoupon`**: Verifica se um cupom de desconto é válido e retorna detalhes como o valor do desconto e a duração.
 - **`changeUserGcpEmail`**: Altera o e-mail do Google Cloud (GCP) de um usuário. Se o usuário tiver uma assinatura ativa, o e-mail antigo é removido do grupo do Google e o novo é adicionado.
 
