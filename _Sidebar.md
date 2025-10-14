@@ -2,6 +2,7 @@
 - [Estrutura de Dados](https://github.com/basedosdados/backend/wiki/Estrutura-dos-Dados)
 - [GraphQL](https://github.com/basedosdados/backend/wiki/GraphQL)
 - [Stripe](https://github.com/basedosdados/backend/wiki/Stripe)
+- [Autenticação com Google](https://github.com/basedosdados/backend/wiki/Autentica%C3%A7%C3%A3o-com-Google)
 - [Permisisonamento](https://github.com/basedosdados/backend/wiki/Permissionamento)
 - [Boas Práticas](https://github.com/basedosdados/backend/wiki/Boas-Pr%C3%A1ticas)
 - Modulos  
