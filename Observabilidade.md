@@ -1,5 +1,5 @@
 ## Grafana
-
+*Antes de qualquer processo consiga o login e senha do admin pelas secrets do Grafana no pod*
 <!---------------------------------------->
 
 <details>
