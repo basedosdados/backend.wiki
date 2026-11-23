@@ -85,6 +85,11 @@ A interação do frontend com o Stripe é feita através de mutações e queries
 
 - **`deleteStripeSubscription`**: Agenda o cancelamento de uma assinatura ao final do período de faturamento (`at_period_end=True`).
 
+- **`reactivateStripeSubscription(subscriptionId, priceId?, coupon?)`**: desfaz o cancelamento agendado de uma assinatura do chatbot ou do BD Pro que ainda está `trialing`/`active`. Código em `account_payment/graphql.py` e `account_payment/reactivation.py`. Veja [Reativação de assinatura](#5-reativação-de-assinatura).
+  - Em trial ou sem cartão salvo: valida preço e cupom e retorna o `clientSecret` de um **SetupIntent**. **A assinatura não muda até o cartão ser confirmado**; quem reativa é o webhook `setup_intent.succeeded`.
+  - Assinatura paga com cartão salvo: reativa na hora e retorna `ok: true`, sem proração e sem cobrança.
+  - Os erros retornados (`errors`) já estão em português, para o front mostrar ao usuário. As mensagens técnicas do Stripe vão só para os logs.
+
 #### Gerenciamento de Membros da Assinatura
 
 - **`addStripeSubscriptionMember`**: Adiciona um usuário existente na plataforma a uma assinatura "Pro" existente. O usuário adicionado passa a ter os benefícios do plano.
@@ -147,6 +152,7 @@ Cada evento do Stripe é tratado por uma função específica decorada com `@web
   - Ocorre após o usuário configurar um método de pagamento pela primeira vez (durante o trial).
   - Define o método de pagamento como padrão para o cliente no Stripe.
   - Cria a assinatura com um período de trial de 7 dias.
+  - Com `metadata.action == "reactivate"`, **não cria assinatura**: aplica cartão, preço e cupom na assinatura de `metadata.subscription_id` e remove o cancelamento, numa única chamada (`reactivate_stripe_subscription`). Se der `StripeError`, ou se a assinatura não estiver mais reativável, registra no log e deixa a assinatura como estava; o cartão continua salvo.
 
 ## 4. Fluxo de Vida do Usuário "Pro"
 
@@ -177,7 +183,46 @@ Cada evento do Stripe é tratado por uma função específica decorada com `@web
     - A assinatura interna é marcada como inativa.
     - A função `remove_user` é chamada, removendo o acesso "Pro" do usuário.
 
-## 5. Testes (`account_payment/tests.py`)
+## 5. Reativação de assinatura
+
+Uma assinatura `trialing`/`active` com `cancel_at` ou `cancel_at_period_end` pode ser reativada pela mutation `reactivateStripeSubscription`. O campo `canceledAt` da `Subscription` (em `account/models.py`) é preenchido nos dois casos: com `cancel_at` ou, se só houver `cancel_at_period_end`, com o `current_period_end`. É por ele que o website sabe se mostra "Continuar assinatura".
+
+**Regras**
+
+- Escopo: chatbot e BD Pro. A mutation aceita qualquer assinatura `is_pro` (o que inclui BD Pro Empresas); quem barra Empresas é o website. Algum caso de Empresas se resolve à mão no dashboard do Stripe.
+- Só o admin da assinatura pode reativá-la.
+- **Troca de preço** (`priceId` diferente do atual) só no **trial do chatbot** e só dentro do mesmo produto. Em assinatura paga, o intervalo atual é mantido.
+- No trial, os dias grátis restantes são mantidos (o `trial_end` é reenviado quando o preço muda) e o cartão é **sempre** pedido via SetupIntent, mesmo que o Customer já tenha um salvo.
+- Toda alteração usa `proration_behavior="none"`.
+- **Cupom**: um cupom novo substitui o desconto atual (`discounts`). Antes de pedir o cartão, `promotion_code_rejection` recusa promotion code ou coupon inativo, código restrito a outro customer e código de primeira compra para customer que já teve cobrança bem-sucedida. Assim o cupom não falha só no webhook.
+- `cancel_at` é removido com string vazia; `cancel_at_period_end` volta a `False`.
+- Depois do `modify`, a assinatura é sincronizada no dj-stripe (`sync_from_stripe_data`).
+
+**Fluxo com cartão (trial ou sem cartão salvo)**
+
+```mermaid
+sequenceDiagram
+    participant Frontend
+    participant Backend
+    participant Stripe API
+
+    Frontend->>Backend: reactivateStripeSubscription(subscriptionId, priceId?, coupon?)
+    Note over Backend: Valida assinatura, preço e cupom
+    Backend->>Stripe API: Cria SetupIntent (metadata: action=reactivate, subscription_id, price_id, promotion_code, backend_url)
+    Backend-->>Frontend: clientSecret
+    Frontend->>Stripe API: confirmSetup (cartão)
+    Stripe API-->>Backend: webhook setup_intent.succeeded
+    Backend->>Stripe API: Subscription.modify (remove cancelamento, cartão, preço, cupom)
+    Stripe API-->>Backend: webhook customer.subscription.updated
+```
+
+Se o usuário desistir na etapa do cartão, nada muda no Stripe.
+
+**Limitação conhecida**: `validateStripeCoupon` (a prévia de desconto do checkout) ainda não verifica as restrições do promotion code, então pode mostrar o desconto de um cupom que a reativação vai recusar.
+
+**Testes**: `account_payment/test_reactivate.py`.
+
+## 6. Testes (`account_payment/tests.py`)
 
 Os testes para a integração com o Stripe estão localizados em `backend/apps/account_payment/tests.py`. Eles utilizam `pytest` e `unittest.mock` para simular chamadas à API do Stripe e ao `dj-stripe`, garantindo que as mutações GraphQL se comportem como esperado sem fazer chamadas reais à rede.
 
